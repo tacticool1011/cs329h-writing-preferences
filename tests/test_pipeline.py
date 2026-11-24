@@ -1,0 +1,115 @@
+import copy
+import tempfile
+import unittest
+
+import numpy as np
+from numpy.testing import assert_allclose
+
+from writing_preferences import synthetic
+from writing_preferences.analyze import run
+from writing_preferences.data import load
+from writing_preferences.diagnostics import fit, model_design, repeat_agreement, representation
+from writing_preferences.evaluation import bootstrap, evaluate
+from writing_preferences.priors import Tuner, pooled_center
+
+
+class PipelineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        synthetic.write(cls.folder.name, seed=3, participants=6)
+        cls.ds = load(cls.folder.name)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def test_loading_shapes_and_standardization(self):
+        ds = self.ds
+        self.assertTrue(ds.info["synthetic"])
+        self.assertEqual((ds.learn.sum(), ds.test.sum()), (12, 20))
+        self.assertEqual(ds.labels.shape, (6, 32))
+        drafts = np.concatenate([ds.a, ds.b])
+        assert_allclose(drafts.mean(axis=0), 0, atol=1e-12)
+        assert_allclose(drafts.std(axis=0), 1, atol=1e-12)
+        self.assertFalse(np.isnan(ds.labels).any())
+        assert_allclose((~np.isnan(ds.repeats)).sum(axis=1), 4)
+        self.assertFalse((~np.isnan(ds.repeats[:, ds.learn])).any())
+        self.assertGreater(ds.info["rater_agreement"]["formality"]["pearson"], 0.5)
+
+    def test_tuning_split_and_tie_preference(self):
+        tuner = Tuner(self.ds, order=5)
+        self.assertEqual((tuner.fit.sum(), tuner.validate.sum()), (8, 4))
+        self.assertFalse((tuner.validate & self.ds.test).any())
+        self.assertEqual(tuner.grid[0], (1.0, 1.0))
+
+    def test_own_data_and_test_labels_cannot_affect_own_settings(self):
+        tuner = Tuner(self.ds, order=5)
+        weights = np.ones(6)
+        tau, beta, scores = tuner.select(weights, 0)
+        center = pooled_center(self.ds, np.array([0, 1, 1, 1, 1, 1.0]), beta)
+        changed = copy.deepcopy(self.ds)
+        changed.labels[0] = 1 - changed.labels[0]          # the evaluated person's answers
+        changed.labels[:, changed.test] = 1 - changed.labels[:, changed.test]  # everyone's test answers
+        changed.writing[0] += 5
+        again = Tuner(changed, order=5)
+        assert_allclose(again.select(weights, 0)[2], scores)
+        assert_allclose(pooled_center(changed, np.array([0, 1, 1, 1, 1, 1.0]), beta), center)
+
+    def test_evaluation_and_bootstrap(self):
+        tuner = Tuner(self.ds, order=5)
+        result = evaluate(self.ds, tuner)
+        loss = result["per_participant"]["log_loss"]
+        self.assertTrue(np.isfinite(loss).all())
+        self.assertAlmostEqual(result["delta_after_feedback"], np.mean(loss[:, 3] - loss[:, 2]))
+        # A duplicated participant counts twice, and an absent one is not scored.
+        weighted = evaluate(self.ds, tuner, np.array([2, 1, 1, 1, 1, 0]))
+        self.assertTrue(np.isnan(weighted["per_participant"]["log_loss"][5]).all())
+        interval = bootstrap(self.ds, tuner, resamples=4, seed=1)["delta_after_feedback_interval"]
+        self.assertLessEqual(interval[0], interval[1])
+
+    def test_flexible_model_contains_ideal_point_model(self):
+        a, b = self.ds.a, self.ds.b
+        ideal, _, _ = model_design(a, b, "ideal_point")
+        flexible, _, _ = model_design(a, b, "flexible")
+        w, s = np.array([0.4, -0.7, 0.2]), 1.3
+        assert_allclose(np.einsum("ij,j->i", ideal, np.append(w, s)),
+                        np.einsum("ij,j->i", flexible, np.append(w, [-s / 2] * 3)))
+
+    def test_diagnostic_fit_recovers_known_ideal_point(self):
+        rng = np.random.default_rng(0)
+        a, b = rng.normal(size=(2, 4000, 3))
+        x, target, bounds = model_design(a, b, "ideal_point")
+        truth = np.array([0.5, -0.4, 0.3, 1.0])
+        y = rng.binomial(1, 1 / (1 + np.exp(-np.einsum("ij,j->i", x, truth))))
+        assert_allclose(fit(x, y, target, bounds, penalty=1.0), truth, atol=0.1)
+
+    def test_representation_and_repeat_reports(self):
+        report = representation(self.ds)
+        for model in ("ideal_point", "flexible"):
+            inside = report[model]["in_sample_log_loss"]["mean"]
+            outside = report[model]["excluded_pair_log_loss"]["mean"]
+            self.assertLess(inside, outside)
+        self.assertLess(report["ideal_point"]["excluded_pair_log_loss"]["mean"], np.log(2))
+        self.assertEqual(sum(entry["pairs"] for entry in
+                             report["ideal_point_by_scenario_exploratory"].values()), 32)
+        repeats = repeat_agreement(self.ds, resamples=200)
+        self.assertEqual(repeats["repeat_answers"], 24)
+        self.assertGreaterEqual(repeats["assumption_dependent_match_probability"], repeats["agreement"])
+
+    def test_repeat_agreement_counts(self):
+        ds = copy.deepcopy(self.ds)
+        ds.repeats[:] = np.nan
+        ds.repeats[0, 12:16] = ds.labels[0, 12:16]
+        ds.repeats[1, 12:14] = 1 - ds.labels[1, 12:14]
+        self.assertAlmostEqual(repeat_agreement(ds, resamples=50)["agreement"], 4 / 6)
+
+    def test_full_report_runs_and_is_labeled_synthetic(self):
+        report = run(self.folder.name, order=5, check_order=7, resamples=3)
+        self.assertTrue(report["data"]["synthetic"])
+        self.assertEqual(len(report["primary"]["conditions"]), 4)
+        self.assertEqual(len(report["settings"]["validation_pairs"]), 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

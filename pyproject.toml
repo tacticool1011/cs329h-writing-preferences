@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "writing-preferences"
+version = "0.1.0"
+description = "Bayesian ideal point model and study design simulations for CS329H"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.scripts]
+writing-simulate = "writing_preferences.simulation:main"
+writing-analyze = "writing_preferences.analyze:main"
+writing-synthetic = "writing_preferences.synthetic:main"
+
+[tool.setuptools.packages.find]
+include = ["writing_preferences*"]
