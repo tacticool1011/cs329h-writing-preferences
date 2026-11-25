@@ -1,3 +1,6 @@
+from dataclasses import replace
+from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
@@ -5,9 +8,11 @@ from numpy.testing import assert_allclose
 
 from writing_preferences.core import (accuracy, choice_probability, fit_map,
                                       log_loss, posterior, utility)
-from writing_preferences.simulation import (Settings, bootstrap_interval,
-                                            context_diagnostic, evaluate, generate,
-                                            population_center)
+from writing_preferences.evaluation import evaluate
+from writing_preferences import synthetic
+from writing_preferences.data import load_drafts
+from writing_preferences.simulation import (Settings, calibration, context_diagnostic,
+                                            evaluations_per_cell, generate, grid, tuner_for)
 
 
 class CoreTests(unittest.TestCase):
@@ -68,37 +73,61 @@ class CoreTests(unittest.TestCase):
 
 
 class SimulationTests(unittest.TestCase):
-    def test_generation_and_evaluation_are_reproducible(self):
-        settings = Settings(participants=4, order=7)
-        first = generate(settings, np.random.default_rng(12))
-        second = generate(settings, np.random.default_rng(12))
-        assert_allclose(first.labels, second.labels)
-        result = evaluate(first, settings)
-        self.assertEqual(len(result["conditions"]), 4)
-        self.assertTrue(np.isfinite(result["delta"]))
+    settings = Settings(participants=4, order=5)
 
-    def test_population_excludes_all_copies_of_evaluated_person(self):
-        settings = Settings(participants=4, order=7)
-        study = generate(settings, np.random.default_rng(12))
-        weights = np.array([5, 1, 2, 0])
-        before = population_center(study, settings, weights, exclude=0)
-        study.labels[0] = 1 - study.labels[0]
-        after = population_center(study, settings, weights, exclude=0)
-        assert_allclose(before, after)
+    def test_generation_is_reproducible_and_matches_the_design(self):
+        first = generate(self.settings, np.random.default_rng(12))
+        second = generate(self.settings, np.random.default_rng(12))
+        assert_allclose(first.ds.labels, second.ds.labels)
+        self.assertEqual((first.ds.learn.sum(), first.ds.test.sum()), (12, 20))
 
     def test_test_labels_do_not_affect_expected_predictions(self):
-        settings = Settings(participants=4, order=7)
-        study = generate(settings, np.random.default_rng(12))
-        before = evaluate(study, settings)["expected_delta"]
-        study.labels[:, settings.learn:] = 1 - study.labels[:, settings.learn:]
-        self.assertAlmostEqual(before, evaluate(study, settings)["expected_delta"])
+        study = generate(self.settings, np.random.default_rng(12))
+        before = evaluate(study.ds, tuner_for(study, self.settings, 0),
+                          true_probability=study.true_probability)
+        study.ds.labels[:, study.ds.test] = 1 - study.ds.labels[:, study.ds.test]
+        after = evaluate(study.ds, tuner_for(study, self.settings, 0),
+                         true_probability=study.true_probability)
+        for key in ("expected_delta_after_feedback", "expected_delta_before_feedback"):
+            self.assertAlmostEqual(before[key], after[key])
 
-    def test_bootstrap_refits_and_returns_finite_interval(self):
-        settings = Settings(participants=4, order=5)
-        study = generate(settings, np.random.default_rng(12))
-        interval, _ = bootstrap_interval(study, settings, np.random.default_rng(10), 4)
-        self.assertTrue(np.all(np.isfinite(interval)))
-        self.assertLessEqual(interval[0], interval[1])
+    def test_calibration_selects_tau_and_reports_rates(self):
+        report = calibration(self.settings, seed=1, trials=2, reference_trials=2, resamples=4)
+        for name in ("after_feedback", "before_feedback"):
+            self.assertTrue(0 <= report[name]["benefit_detection_rate"] <= 1)
+            self.assertTrue(0 <= report[name]["approximate_interval_coverage"] <= 1)
+        self.assertAlmostEqual(sum(report["selected_tau_share"].values()), 1)
+        for record in report["records"]:
+            self.assertLessEqual(record["after_interval"][0], record["after_interval"][1])
+
+    def test_false_positive_rate_reported_when_writing_is_uninformative(self):
+        null = calibration(replace(self.settings, writing_signal=0), seed=1, trials=2,
+                           reference_trials=2, resamples=3)
+        informative = calibration(self.settings, seed=1, trials=2, reference_trials=2, resamples=3)
+        self.assertIsNotNone(null["after_feedback"]["false_positive_rate"])
+        self.assertEqual(null["after_feedback"]["false_positive_rate"],
+                         null["after_feedback"]["benefit_detection_rate"])
+        self.assertIsNone(informative["after_feedback"]["false_positive_rate"])
+
+    def test_parallel_run_matches_serial_run_and_counts_progress(self):
+        counts = []
+        options = dict(seed=2, trials=2, reference_trials=2, resamples=3)
+        serial = grid(self.settings, [0.0, 0.8], [1.0], {"fixed_at_1": (1.0,)},
+                      progress=counts.append, **options)
+        parallel = grid(self.settings, [0.0, 0.8], [1.0], {"fixed_at_1": (1.0,)}, jobs=2, **options)
+        self.assertEqual(sum(counts), 2 * evaluations_per_cell(2, 2, 3))
+        for first, second in zip(serial, parallel):
+            self.assertEqual(first["records"], second["records"])
+            self.assertEqual(first["reference"], second["reference"])
+
+    def test_prepared_drafts_are_used_as_stimuli(self):
+        with tempfile.TemporaryDirectory() as folder:
+            synthetic.write(folder, seed=3, participants=4)
+            drafts = load_drafts(Path(folder) / "drafts.csv")
+        study = generate(self.settings, np.random.default_rng(0), drafts)
+        assert_allclose(study.ds.a, drafts.a)
+        assert_allclose(study.ds.learn, drafts.learn)
+        self.assertEqual(study.ds.pair_ids, drafts.pair_ids)
 
     def test_context_excess_loss_vanishes_without_context_effect(self):
         matched = context_diagnostic(count=1000, strength=0)

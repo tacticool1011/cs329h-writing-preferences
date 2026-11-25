@@ -7,22 +7,35 @@ settings are provisional, not frozen study decisions.
 
 ## Run
 
-Use Python with NumPy and SciPy installed. Install this package with
-`python3 -m pip install -e .`, or run it directly from this folder.
+Set up the environment with [uv](https://docs.astral.sh/uv/). The `.venv`
+folder is ignored by git.
+
+```sh
+uv venv .venv
+uv pip install -r requirements.txt
+source .venv/bin/activate
+```
+
+Without uv, `python3 -m venv .venv` followed by
+`.venv/bin/pip install -r requirements.txt` works too. Run the commands below
+from this folder with the environment active.
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m writing_preferences.simulation --output simulation_results/calibration.json
+python3 -m writing_preferences.simulation --output simulation_results/calibration.json --jobs 4
 ```
 
 A small execution check, unsuitable for statistical conclusions:
 
 ```sh
-python3 -m writing_preferences.simulation --participants 4 --order 7 --trials 2 --reference-trials 3 --bootstrap 4 --output simulation_results/smoke.json
+python3 -m writing_preferences.simulation --participants 4 --order 5 --trials 2 --reference-trials 2 --bootstrap 4 --writing-signals 0 0.8 --true-betas 1 --tuned-betas --output simulation_results/smoke.json
 ```
 
-On the current machine, `/usr/bin/python3` has NumPy and SciPy. The default
-Homebrew `python3` does not. The supported minimum is Python 3.9.
+Both the simulation and the analysis show a progress bar with the time remaining,
+and print timestamped log lines as each stage, simulated study or setting
+finishes. These go to stderr, so redirecting stdout keeps only the results.
+
+The supported minimum is Python 3.9.
 
 ## Model core
 
@@ -41,52 +54,76 @@ rather than selecting the grid node with the largest integration weight.
 
 ## Simulation
 
-`writing_preferences/simulation.py` generates 20 participants with 12 learning
-and 20 test pairs by default. All participants in a study see the same pairs.
-Their ideal points differ, and writing centers interpolate between the true
-population center and individual ideal points, with adjustable measurement
-noise. These centers represent the resulting average writing features; three
-separate raw emails and rater measurements are not simulated.
+`writing_preferences/simulation.py` checks the study design before any real
+responses are collected. Each simulated study has 20 participants with 12
+learning and 20 test pairs by default, and all participants see the same pairs.
+Ideal points differ between people. Writing centers interpolate between the
+population center and each ideal point, plus measurement noise. They stand for
+the average of a person's three emails; separate emails and rater measurements
+are not simulated.
 
-Command arguments control writing signal, writing noise, true choice beta,
-fitted beta, prior tau, quadrature order, and Monte Carlo effort. Lower true beta
-makes responses noisier. The program runs the requested scenario and a scenario
-with zero individual writing signal. Uninformative writing does not imply
-exactly zero effect: its center and the estimated population center can have
-different errors.
+Simulated studies run through the same code as the real analysis
+(`priors.Tuner`, `evaluation.evaluate` and `evaluation.bootstrap`). The
+population center is fitted from other participants. Tau is selected from 0.5,
+1 and 2 on the 8 and 4 split of learning choices, and beta too when the tuned
+arm is run. The participant bootstrap refits and retunes in every resample.
 
-Each evaluation fits the penalized population center from other participants'
-learning choices. Bootstrap samples refit those centers with participant
-multiplicities, exclude every copy of the evaluated participant, and use that
-person's own learning labels only once. The four conditions share tau and beta.
-This simulation uses fixed hyperparameters. The proposal's nested selection of
-tau and optional beta is not yet implemented, and calibration results do not
-validate that future selection procedure.
+The command runs a grid over:
 
-The report contains benefit detection rate, a false positive rate only when the
-reference effect is clearly nonnegative, and approximate interval coverage.
-The reference effect is estimated using separate Monte Carlo studies and known
-test choice probabilities. Its Monte Carlo standard error is reported. Coverage
-is approximate because the reference is estimated. Bootstrap intervals are
-conditional on the prepared stimulus set, while simulations vary stimuli
-between studies. Increase the number of reference studies until their error is
-small relative to the interval widths. Small trial counts give unstable rates;
-zero observed detections does not establish a zero false positive rate.
+- writing informativeness (`--writing-signals`, where 0 means the writing
+  carries no individual information),
+- choice noise (`--true-betas`, where lower means noisier choices),
+- beta handling: fixed at 1, and tuned over `--tuned-betas` (pass the flag
+  with no values to skip the tuned arm).
+
+For every cell, for both the after-feedback and before-feedback comparisons,
+the report gives:
+
+- the benefit detection rate (interval entirely below zero),
+- the false positive rate, which is the detection rate in cells where writing
+  carries no individual information (writing signal 0),
+- the approximate coverage of the reference effect and the mean interval width.
+
+It also reports how often each tau and beta was selected. To help choose the
+number of resamples, it reports how far the interval endpoints move between the
+first half of the resamples and all of them.
+
+Without `--drafts`, every simulated study draws random draft pairs. Pass
+`--drafts path/to/drafts.csv` once the pairs are written and rated, so the
+simulation uses the real pairs' features. How far apart the drafts in each pair
+are drives how much each choice reveals, so this makes the detection rates
+much more relevant to the actual study.
+
+The reference effect averages the expected delta, scored against the known
+choice probabilities, over independent simulated studies, and its Monte Carlo
+standard error is reported. Coverage is approximate because the reference is
+estimated. With random pairs, the bootstrap intervals are conditional on each
+study's pairs while the reference averages over pairs; with `--drafts` both use
+the same pairs. Small trial counts give unstable rates, and zero observed
+detections does not establish a zero false positive rate.
+
+Every simulated study, reference studies included, is an independent task. All
+tasks from all cells go to one pool of `--jobs` worker processes, and each
+worker runs a whole study, bootstrap included. Results do not depend on the
+number of workers. Each cell needs reference studies plus trials times
+(resamples + 1) study evaluations. On a 16 thread machine with `--jobs 16`, the
+simulation runs about 8 to 9 evaluations per second, so a 2 by 2 grid with β
+fixed, 30 trials, 200 resamples and 30 reference studies takes under an hour.
 
 The separate context diagnostic uses one synthetic user with two contextual
 ideal points. It optimizes one global ideal point against the known choice
 probabilities and reports excess expected log loss relative to the true reward.
-Beta is fixed to its true value. This is a finite stimulus representation check,
-not evidence about actual participants or a global optimum over every reward
-model. With context strength zero, the gap should vanish.
+This is a finite stimulus representation check, not evidence about actual
+participants. With context strength zero, the gap vanishes.
 
 ## Before touching real choices
 
-Run a grid of writing informativeness and response noise settings. Check
-quadrature convergence and increase simulation trials and bootstrap counts.
-Choose and record the settings, seed, decision rule, and timestamp before
-fitting real responses. If collection has already occurred, describe that timing
-accurately. Saving a JSON report does not itself freeze a preregistration.
+Run the simulation grid at adequate size. From it, choose and record the tau
+candidates, whether to tune beta, quadrature order, bootstrap count, seed and
+decision rule before fitting real responses. The plan was to fix these before
+collection. If collection has already started, record when the settings were
+fixed and say so accurately in the paper. Saving a JSON report does not itself
+freeze a preregistration.
 
 ## Study tables
 
@@ -95,8 +132,8 @@ accurately. Saving a JSON report does not itself freeze a preregistration.
 | File | Columns |
 |---|---|
 | `drafts.csv` | `pair_id`, `side` (A or B), `scenario`, `phase` (learn or test), `word_count`, `formality_r1`, `formality_r2`, `warmth_r1`, `warmth_r2` |
-| `writing.csv` | `participant`, `email_id`, then the same five text columns |
-| `choices.csv` | `participant`, `pair_id`, `presentation` (1, or 2 for a repeat), `chosen` (A or B) |
+| `writing.csv` | `participant`, `email_id`, `scenario` (the writing prompt), then the same five text columns |
+| `choices.csv` | `participant`, `pair_id`, `presentation` (1, or 2 for a repeat), `position` (the question's place in that person's survey, 1 to 36), `chosen` (A or B) |
 
 `chosen` is the draft's identity, not its screen position, so undo the left and
 right randomization when exporting. Features are log word count and the two
@@ -104,6 +141,20 @@ raters' mean formality and warmth, standardized with the prepared drafts. The
 loader also reports rater agreement and unanswered questions. The survey export
 has to be reshaped into these tables; no converter for a specific survey tool
 is included.
+
+The loader checks the study design and stops with a `DesignError` when the
+tables differ from it:
+
+- 12 learning and 20 test pairs,
+- three emails per participant,
+- four repeated questions per participant, all on test pairs, each separated
+  from its first presentation by at least eight other questions,
+- different scenarios for the writing tasks, the learning pairs and the test
+  pairs.
+
+To analyze tables that deviate anyway, pass `--allow-design-deviations`. The
+deviations are then listed in the report. Unanswered questions are reported but
+do not count as deviations.
 
 ## Prior fitting and primary evaluation
 
@@ -119,6 +170,7 @@ Choices made here that the proposal leaves open:
   and shared by all participants. The report lists the validation pairs.
 - During validation the population center uses all 12 learning choices of the
   remaining participants.
+- Ties go to tau 1. If 0.5 and 2 tie without 1, 0.5 is chosen.
 - Beta is fixed at 1 unless several values are passed with `--betas`.
 - The diagnostics' penalty defaults to 1 and is not tuned.
 
@@ -146,37 +198,33 @@ python3 -m writing_preferences.analyze --data synthetic_data --output synthetic_
 `synthetic_data` is made up and carries a `SYNTHETIC.txt` marker; reports from
 it are labeled synthetic. Add `--context 1.5` to the first command to generate
 a study that breaks the single ideal point assumption. With 20 participants,
-1000 bootstrap resamples take roughly ten minutes on one core.
+1000 bootstrap resamples take roughly 15 to 20 minutes on one core, or a few
+minutes with `--jobs 4`.
 
 ## Remaining work
 
-1. Reshape the survey export and ratings into the three tables.
-2. Run the simulation grid at adequate size and record tau and beta candidates,
+1. Prepare the study materials: the three writing prompts, the 32 draft pairs
+   and the survey with its question order.
+2. Reshape the survey export and ratings into the three tables.
+3. Run the simulation grid at adequate size and record tau and beta candidates,
    quadrature order, bootstrap count and seed before analyzing real responses.
-3. The simulation still uses fixed hyperparameters, so it does not validate the
-   tau selection that the real analysis performs.
 
 Keep the original learning and test split for the primary analysis, and do not
 change it after looking at the diagnostics.
 
 ## Verification performed
 
-Twenty tests passed (eleven for the model core and simulation, nine for the
-data pipeline) using `/usr/bin/python3 -W error
--m unittest discover -s tests -v`. A smoke run and a larger execution check both
-completed. The larger run used 20 participants, quadrature order 11, 10 trials,
-50 independent reference studies, and 50 bootstrap resamples per trial, in each
-of two writing signal scenarios. Its output is `simulation_results/validation.json`.
-These counts verify execution and are insufficient to fix study settings.
+Twenty two tests pass (six for the model core, four for the simulation, twelve
+for the data pipeline and design checks) with `python3 -W error -m unittest
+discover -s tests -v`. A small simulation grid (two writing signals, both beta
+arms, two trials, six resamples) and an analysis of `synthetic_data` with 20
+resamples both completed. These counts verify execution only.
 
-For one generated study at the default noise settings, changing quadrature order
-from 11 to 21 changed every condition's mean log loss by less than 0.00001.
-A stress case with tau 2, beta 2 and a distant prior had prediction differences
-around 0.0012 between orders 25 and 35. Do not assume a single grid order is
-accurate across all parameter settings.
-
-The analysis command was dry run on `synthetic_data` (single ideal point) and on
-a context dependent synthetic study. With context dependence the ideal point
-model's excluded pair log loss rose from 0.48 to 0.64 and the length residuals
-changed sign between scenarios, which is the pattern the diagnostics are meant
-to expose. Parallel and single core bootstraps gave identical intervals.
+Earlier checks: for one generated study at the default noise settings, changing
+quadrature order from 11 to 21 changed every condition's mean log loss by less
+than 0.00001. A stress case with tau 2, beta 2 and a distant prior had
+prediction differences around 0.0012 between orders 25 and 35. Do not assume a
+single grid order is accurate across all parameter settings. With context
+dependence in `synthetic_data`, the ideal point model's excluded pair log loss
+rose from 0.48 to 0.64 and the length residuals changed sign between scenarios,
+which is the pattern the diagnostics are meant to expose.

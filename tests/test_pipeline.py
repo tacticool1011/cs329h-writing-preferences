@@ -1,4 +1,6 @@
 import copy
+import csv
+from pathlib import Path
 import tempfile
 import unittest
 
@@ -7,7 +9,7 @@ from numpy.testing import assert_allclose
 
 from writing_preferences import synthetic
 from writing_preferences.analyze import run
-from writing_preferences.data import load
+from writing_preferences.data import DesignError, load
 from writing_preferences.diagnostics import fit, model_design, repeat_agreement, representation
 from writing_preferences.evaluation import bootstrap, evaluate
 from writing_preferences.priors import Tuner, pooled_center
@@ -36,6 +38,45 @@ class PipelineTests(unittest.TestCase):
         assert_allclose((~np.isnan(ds.repeats)).sum(axis=1), 4)
         self.assertFalse((~np.isnan(ds.repeats[:, ds.learn])).any())
         self.assertGreater(ds.info["rater_agreement"]["formality"]["pearson"], 0.5)
+
+    def test_design_is_checked(self):
+        self.assertEqual(self.ds.info["design_deviations"], [])
+        with tempfile.TemporaryDirectory() as folder:
+            synthetic.write(folder, seed=3, participants=4, emails=2)
+            with self.assertRaises(DesignError):
+                load(folder)
+            deviations = load(folder, strict=False).info["design_deviations"]
+            self.assertEqual(len(deviations), 4)
+            self.assertIn("2 emails", deviations[0])
+
+    def test_repeat_separation_is_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            synthetic.write(folder, seed=3, participants=4)
+            path = Path(folder) / "choices.csv"
+            with open(path, newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            person = [row for row in rows if row["participant"] == "S01"]
+            repeat = next(row for row in person if row["presentation"] == "2")
+            first = next(row for row in person if row["pair_id"] == repeat["pair_id"]
+                         and row["presentation"] == "1")
+            close = next(row for row in person if int(row["position"]) == int(first["position"]) + 3)
+            self.assertFalse(any(row["pair_id"] == close["pair_id"] and row["presentation"] == "2"
+                                 for row in person))
+            repeat["position"], close["position"] = close["position"], repeat["position"]
+            with open(path, "w", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(DesignError, "after 2 other questions"):
+                load(folder)
+
+    def test_learning_and_test_scenarios_must_differ(self):
+        with tempfile.TemporaryDirectory() as folder:
+            synthetic.write(folder, seed=3, participants=4)
+            path = Path(folder) / "drafts.csv"
+            path.write_text(path.read_text().replace("test_scenario_1", "learn_scenario_1"))
+            with self.assertRaisesRegex(DesignError, "learning and test pairs share"):
+                load(folder)
 
     def test_tuning_split_and_tie_preference(self):
         tuner = Tuner(self.ds, order=5)

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from .core import choice_probability
-from .data import TEXT_COLUMNS, raw_features
+from .data import DESIGN, TEXT_COLUMNS, raw_features
 
 
 def _text(rng, words, formality, warmth, rater_noise=0.4):
@@ -70,8 +70,9 @@ def write(folder, seed=0, participants=20, learn=12, test=20, repeats=4, emails=
             style = population + signal * (ideal - population) + writing_noise * rng.normal(size=3)
             words, formality, warmth = mean + sd * style
             samples.append({"participant": name, "email_id": email + 1,
+                            "scenario": f"writing_prompt_{email + 1}",
                             **_text(rng, np.exp(words), formality, warmth)})
-    _write(folder / "writing.csv", ["participant", "email_id"] + TEXT_COLUMNS, samples)
+    _write(folder / "writing.csv", ["participant", "email_id", "scenario"] + TEXT_COLUMNS, samples)
 
     choices = []
     shift = context * (2 * np.array(scenarios) - 1)
@@ -79,13 +80,18 @@ def write(folder, seed=0, participants=20, learn=12, test=20, repeats=4, emails=
         ideals = np.tile(ideal, (learn + test, 1))
         ideals[:, 0] += shift
         p = np.array([choice_probability(a[k], b[k], ideals[k], beta) for k in range(learn + test)])
-        again = set(rng.choice(np.arange(learn, learn + test), size=repeats, replace=False).tolist())
-        for presentation, pairs in ((1, range(learn + test)), (2, sorted(again))):
-            for k in pairs:
-                choices.append({"participant": name, "pair_id": f"pair_{k + 1:02d}",
-                                "presentation": presentation,
-                                "chosen": "A" if rng.random() < p[k] else "B"})
-    _write(folder / "choices.csv", ["participant", "pair_id", "presentation", "chosen"], choices)
+        # Pairs are asked in order and repeats come last, so only test pairs
+        # asked early enough leave the required number of questions in between.
+        last = learn + test + 1 - DESIGN["repeat_separation"] - 1
+        eligible = np.arange(learn, min(learn + test, last))
+        again = sorted(rng.choice(eligible, size=min(repeats, len(eligible)), replace=False).tolist())
+        order = [(1, k) for k in range(learn + test)] + [(2, k) for k in again]
+        for position, (presentation, k) in enumerate(order, 1):
+            choices.append({"participant": name, "pair_id": f"pair_{k + 1:02d}",
+                            "presentation": presentation, "position": position,
+                            "chosen": "A" if rng.random() < p[k] else "B"})
+    _write(folder / "choices.csv",
+           ["participant", "pair_id", "presentation", "position", "chosen"], choices)
     return theta
 
 

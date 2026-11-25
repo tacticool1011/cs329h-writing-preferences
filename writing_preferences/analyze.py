@@ -8,6 +8,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import time
 
 import numpy as np
 
@@ -15,6 +16,7 @@ from .data import load
 from .diagnostics import repeat_agreement, representation
 from .evaluation import CONDITIONS, bootstrap, evaluate
 from .priors import Tuner
+from .progress import bar, format_seconds, log, setup_logging
 
 
 def _plain(value):
@@ -32,13 +34,31 @@ def _plain(value):
 
 
 def run(folder, taus=(0.5, 1.0, 2.0), betas=(1.0,), order=11, check_order=21,
-        resamples=1000, seed=329, penalty=1.0, jobs=1):
-    ds = load(folder)
+        resamples=1000, seed=329, penalty=1.0, jobs=1, strict=True):
+    started = time.monotonic()
+    log.info(f"loading {folder}")
+    ds = load(folder, strict)
+    log.info(f"{len(ds.participants)} participants, {int(ds.learn.sum())} learning and "
+             f"{int(ds.test.sum())} test pairs")
+    log.info(f"primary evaluation (quadrature order {order})")
     tuner = Tuner(ds, taus, betas, order, seed)
     primary = evaluate(ds, tuner)
+    log.info(f"quadrature check at order {check_order}")
     finer = evaluate(ds, Tuner(ds, taus, betas, check_order, seed))
     shift = max(abs(primary["conditions"][name]["log_loss"] - finer["conditions"][name]["log_loss"])
                 for name in CONDITIONS)
+    log.info(f"largest log loss change at the finer order: {shift:.2g}")
+    log.info(f"participant bootstrap, {resamples} resamples on {jobs} worker(s)")
+    with bar(resamples, "bootstrap") as progress:
+        intervals = bootstrap(ds, tuner, resamples, seed, jobs, progress=progress.update)
+    log.info("diagnostics")
+    diagnostics = {
+        "note": ("Fitted on first answers to all pairs, so these see test labels. "
+                 "Report separately from the primary comparison."),
+        "representation": representation(ds, penalty),
+        "repeat_agreement": repeat_agreement(ds, seed=seed),
+    }
+    log.info(f"finished in {format_seconds(time.monotonic() - started)}")
     return _plain({
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "settings": {"taus": taus, "betas": betas, "quadrature_order": order,
@@ -46,16 +66,11 @@ def run(folder, taus=(0.5, 1.0, 2.0), betas=(1.0,), order=11, check_order=21,
                      "diagnostic_penalty": penalty,
                      "validation_pairs": [ds.pair_ids[k] for k in np.flatnonzero(tuner.validate)]},
         "data": {**ds.info, "participant_ids": ds.participants},
-        "primary": {**primary, **bootstrap(ds, tuner, resamples, seed, jobs),
+        "primary": {**primary, **intervals,
                     "note": "Negative delta means the writing prior predicts better."},
         "quadrature_check": {"finer_order": check_order,
                              "largest_change_in_condition_log_loss": shift},
-        "diagnostics": {
-            "note": ("Fitted on first answers to all pairs, so these see test labels. "
-                     "Report separately from the primary comparison."),
-            "representation": representation(ds, penalty),
-            "repeat_agreement": repeat_agreement(ds, seed=seed),
-        },
+        "diagnostics": diagnostics,
     })
 
 
@@ -71,14 +86,20 @@ def main():
     parser.add_argument("--seed", type=int, default=329)
     parser.add_argument("--penalty", type=float, default=1.0)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--allow-design-deviations", action="store_true",
+                        help="analyze tables that differ from the study design and list the differences")
     args = parser.parse_args()
+    setup_logging()
     report = run(args.data, tuple(args.taus), tuple(args.betas), args.order, args.check_order,
-                 args.bootstrap, args.seed, args.penalty, args.jobs)
+                 args.bootstrap, args.seed, args.penalty, args.jobs,
+                 strict=not args.allow_design_deviations)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     primary = report["primary"]
     if report["data"]["synthetic"]:
         print("SYNTHETIC DATA: these numbers say nothing about participants.")
+    for deviation in report["data"]["design_deviations"]:
+        print(f"Design deviation: {deviation}")
     for name in CONDITIONS:
         scores = primary["conditions"][name]
         print(f"{name:26s} log loss {scores['log_loss']:.4f}  accuracy {scores['accuracy']:.3f}")
