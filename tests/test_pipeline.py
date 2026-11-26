@@ -109,6 +109,50 @@ class PipelineTests(unittest.TestCase):
         interval = bootstrap(self.ds, tuner, resamples=4, seed=1)["delta_after_feedback_interval"]
         self.assertLessEqual(interval[0], interval[1])
 
+    def test_relative_prior_ignores_a_gap_shared_by_everyone(self):
+        before = evaluate(self.ds, Tuner(self.ds, order=5))
+        shifted = copy.deepcopy(self.ds)
+        shifted.writing[:, 0] -= 1.5    # everyone writes shorter emails
+        after = evaluate(shifted, Tuner(shifted, order=5))
+        first, second = before["per_participant"], after["per_participant"]
+        # The whole relative arm, tuning included, is unchanged.
+        assert_allclose(first["log_loss"][:, 4:], second["log_loss"][:, 4:])
+        assert_allclose(first["relative_tau_beta"], second["relative_tau_beta"])
+        self.assertAlmostEqual(before["relative_delta_after_feedback"],
+                               after["relative_delta_after_feedback"])
+        # The proposal's writing prior does move.
+        self.assertFalse(np.allclose(first["log_loss"][:, [1, 3]], second["log_loss"][:, [1, 3]]))
+
+    def test_relative_tuning_leaves_the_proposal_selection_alone(self):
+        tuner = Tuner(self.ds, order=5)
+        alone = tuner.select(np.ones(6), 0)
+        both = tuner.select_both(np.ones(6), 0)
+        self.assertEqual(alone[:2], both["proposal"][:2])
+        assert_allclose(alone[2], both["proposal"][2])
+        self.assertEqual(len(both["relative"][2]), len(tuner.grid))
+
+    def test_relative_prior_is_reported_with_intervals(self):
+        tuner = Tuner(self.ds, order=5)
+        result = evaluate(self.ds, tuner)
+        loss = result["per_participant"]["log_loss"]
+        self.assertEqual(loss.shape[1], 8)
+        self.assertAlmostEqual(result["relative_delta_after_feedback"],
+                               np.mean(loss[:, 7] - loss[:, 6]))
+        self.assertAlmostEqual(result["relative_delta_before_feedback"],
+                               np.mean(loss[:, 5] - loss[:, 4]))
+        intervals = bootstrap(self.ds, tuner, resamples=4, seed=1)
+        for key in ("delta_after_feedback", "relative_delta_after_feedback",
+                    "delta_before_feedback", "relative_delta_before_feedback"):
+            self.assertLessEqual(*intervals[f"{key}_interval"])
+
+    def test_synthetic_writing_offset_shows_up_in_the_data_summary(self):
+        with tempfile.TemporaryDirectory() as folder:
+            synthetic.write(folder, seed=3, participants=6, writing_offset=-1.5)
+            shifted = load(folder).info["writing_centers_on_draft_scale"]["mean"]
+        plain = self.ds.info["writing_centers_on_draft_scale"]["mean"]
+        self.assertLess(shifted["log_words"], plain["log_words"] - 1)
+        self.assertAlmostEqual(shifted["formality"], plain["formality"], delta=0.5)
+
     def test_flexible_model_contains_ideal_point_model(self):
         a, b = self.ds.a, self.ds.b
         ideal, _, _ = model_design(a, b, "ideal_point")

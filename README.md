@@ -74,7 +74,15 @@ The command runs a grid over:
   carries no individual information),
 - choice noise (`--true-betas`, where lower means noisier choices),
 - beta handling: fixed at 1, and tuned over `--tuned-betas` (pass the flag
-  with no values to skip the tuned arm).
+  with no values to skip the tuned arm),
+- a shared gap between written and preferred length (`--writing-offsets`, in
+  draft standard deviations; negative means everyone writes shorter emails in
+  the survey than they prefer to send). The default runs 0 and -1.
+
+Every rate is reported twice: for the proposal's writing prior
+(`after_feedback`, `before_feedback`) and for the relative writing prior
+(`relative_after_feedback`, `relative_before_feedback`), described under Prior
+fitting below.
 
 For every cell, for both the after-feedback and before-feedback comparisons,
 the report gives:
@@ -82,7 +90,17 @@ the report gives:
 - the benefit detection rate (interval entirely below zero),
 - the false positive rate, which is the detection rate in cells where writing
   carries no individual information (writing signal 0),
+- the harm detection rate (interval entirely above zero),
 - the approximate coverage of the reference effect and the mean interval width.
+
+Why the offset matters: the drafts have a geometric mean of about 96 words, so
+a 40 word email typed into a survey standardizes to about -1.6 on length. In a
+check of 40 simulated studies per setting, with writing signal 0.8, the true
+after-feedback effect of the proposal's prior was -0.058 with no offset, -0.031
+at offset -1 and -0.012 at offset -1.5. With writing signal 0 it became harmful
+(+0.012 at offset -1.5). The relative prior's effect was -0.055 at every
+offset. Without the offset dimension the simulation overstates the power of
+the proposal's prior.
 
 It also reports how often each tau and beta was selected. To help choose the
 number of resamples, it reports how far the interval endpoints move between the
@@ -107,8 +125,17 @@ tasks from all cells go to one pool of `--jobs` worker processes, and each
 worker runs a whole study, bootstrap included. Results do not depend on the
 number of workers. Each cell needs reference studies plus trials times
 (resamples + 1) study evaluations. On a 16 thread machine with `--jobs 16`, the
-simulation runs about 8 to 9 evaluations per second, so a 2 by 2 grid with β
-fixed, 30 trials, 200 resamples and 30 reference studies takes under an hour.
+simulation ran about 8 to 9 evaluations per second before the relative arm was
+added. The relative arm tunes separately and makes each evaluation roughly 75%
+slower (about 3 per second on 8 workers with beta fixed). The default grid has
+36 cells and is too large to run casually; a reduced grid is more practical:
+
+```sh
+python3 -m writing_preferences.simulation --drafts materials/drafts.csv --writing-signals 0 0.4 0.8 --writing-offsets 0 -1 --true-betas 1 --tuned-betas --trials 30 --reference-trials 40 --bootstrap 200 --jobs 8 --output simulation_results/calibration.json
+```
+
+That is 6 cells and about 36,000 evaluations, a few hours on 8 workers.
+`--drafts` needs every draft rated; leave it out to use random pairs.
 
 The separate context diagnostic uses one synthetic user with two contextual
 ideal points. It optimizes one global ideal point against the known choice
@@ -164,6 +191,27 @@ the original split and runs the participant bootstrap, refitting and retuning
 in every resample. Only learning choices enter tuning. Test predictions use
 first presentations; repeats are never used in the primary analysis.
 
+### Relative writing prior (sensitivity analysis)
+
+The proposal standardizes each person's emails with the prepared drafts and
+uses the result as the prior center. If everyone writes short emails in the
+survey, that center says everyone prefers the shortest drafts. The relative
+writing prior removes anything shared by all participants: its center is the
+population center plus the difference between the person's writing and the
+other participants' average writing.
+
+It is run as a complete second arm. It selects its own tau and beta with the
+relative center in place of the writing center, and is compared with
+population and comparisons only conditions fitted at those settings. Results
+appear under keys starting with `relative_`. The primary analysis is untouched:
+its numbers were checked to be identical before and after this arm was added.
+This arm was added before any responses were collected, after the simulation
+showed the proposal's prior was sensitive to a shared length gap. Report both.
+
+The data summary also gives `writing_centers_on_draft_scale`, the mean and
+spread of participants' writing on the drafts' scale, which shows the size of
+any shared gap.
+
 Choices made here that the proposal leaves open:
 
 - The 8 and 4 split of learning pairs is one random split, fixed by the seed
@@ -197,9 +245,10 @@ python3 -m writing_preferences.analyze --data synthetic_data --output synthetic_
 
 `synthetic_data` is made up and carries a `SYNTHETIC.txt` marker; reports from
 it are labeled synthetic. Add `--context 1.5` to the first command to generate
-a study that breaks the single ideal point assumption. With 20 participants,
-1000 bootstrap resamples take roughly 15 to 20 minutes on one core, or a few
-minutes with `--jobs 4`.
+a study that breaks the single ideal point assumption, or `--writing-offset
+-1.5` for one where everyone writes shorter emails than they prefer. With 20
+participants, 1000 bootstrap resamples take roughly half an hour on one core,
+or several minutes with `--jobs 4`.
 
 ## Remaining work
 
@@ -214,8 +263,8 @@ change it after looking at the diagnostics.
 
 ## Verification performed
 
-Twenty two tests pass (six for the model core, four for the simulation, twelve
-for the data pipeline and design checks) with `python3 -W error -m unittest
+Thirty one tests pass (model core, simulation, and the data pipeline with its
+design checks) with `python3 -W error -m unittest
 discover -s tests -v`. A small simulation grid (two writing signals, both beta
 arms, two trials, six resamples) and an analysis of `synthetic_data` with 20
 resamples both completed. These counts verify execution only.

@@ -31,12 +31,14 @@ def _write(path, columns, rows):
 
 
 def write(folder, seed=0, participants=20, learn=12, test=20, repeats=4, emails=3,
-          signal=0.6, writing_noise=0.4, beta=1.0, context=0.0):
+          signal=0.6, writing_noise=0.4, beta=1.0, context=0.0, writing_offset=0.0):
     """Create drafts.csv, writing.csv and choices.csv; return the true ideal points.
 
     signal is how much of a person's deviation from the population their writing
     carries. context shifts the preferred length up or down by scenario, which
-    breaks the single ideal point assumption when it is not zero.
+    breaks the single ideal point assumption when it is not zero. writing_offset
+    shifts everyone's written length, in draft standard deviations, away from
+    what they prefer; negative means people write shorter emails than they like.
     """
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -68,6 +70,7 @@ def write(folder, seed=0, participants=20, learn=12, test=20, repeats=4, emails=
     for name, ideal in zip(names, theta):
         for email in range(emails):
             style = population + signal * (ideal - population) + writing_noise * rng.normal(size=3)
+            style[0] += writing_offset
             words, formality, warmth = mean + sd * style
             samples.append({"participant": name, "email_id": email + 1,
                             "scenario": f"writing_prompt_{email + 1}",
@@ -104,9 +107,11 @@ def main():
     parser.add_argument("--writing-noise", type=float, default=0.4)
     parser.add_argument("--beta", type=float, default=1.0)
     parser.add_argument("--context", type=float, default=0.0)
+    parser.add_argument("--writing-offset", type=float, default=0.0)
     args = parser.parse_args()
     write(args.output, seed=args.seed, participants=args.participants, signal=args.signal,
-          writing_noise=args.writing_noise, beta=args.beta, context=args.context)
+          writing_noise=args.writing_noise, beta=args.beta, context=args.context,
+          writing_offset=args.writing_offset)
     print(f"Wrote synthetic study tables to {args.output}")
 
 

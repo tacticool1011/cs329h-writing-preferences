@@ -14,7 +14,7 @@ import numpy as np
 
 from .data import load
 from .diagnostics import repeat_agreement, representation
-from .evaluation import CONDITIONS, bootstrap, evaluate
+from .evaluation import CONDITIONS, RELATIVE_CONDITIONS, bootstrap, evaluate
 from .priors import Tuner
 from .progress import bar, format_seconds, log, setup_logging
 
@@ -67,7 +67,10 @@ def run(folder, taus=(0.5, 1.0, 2.0), betas=(1.0,), order=11, check_order=21,
                      "validation_pairs": [ds.pair_ids[k] for k in np.flatnonzero(tuner.validate)]},
         "data": {**ds.info, "participant_ids": ds.participants},
         "primary": {**primary, **intervals,
-                    "note": "Negative delta means the writing prior predicts better."},
+                    "note": ("Negative delta means the writing prior predicts better. Keys "
+                             "starting with relative_ are the prespecified sensitivity "
+                             "analysis: the population center shifted by how the person's "
+                             "writing differs from the other participants' writing.")},
         "quadrature_check": {"finer_order": check_order,
                              "largest_change_in_condition_log_loss": shift},
         "diagnostics": diagnostics,
@@ -102,9 +105,14 @@ def main():
         print(f"Design deviation: {deviation}")
     for name in CONDITIONS:
         scores = primary["conditions"][name]
-        print(f"{name:26s} log loss {scores['log_loss']:.4f}  accuracy {scores['accuracy']:.3f}")
-    low, high = primary["delta_after_feedback_interval"]
-    print(f"Delta after feedback {primary['delta_after_feedback']:+.4f}  95% interval [{low:+.4f}, {high:+.4f}]")
+        print(f"{name:32s} log loss {scores['log_loss']:.4f}  accuracy {scores['accuracy']:.3f}")
+    for name in RELATIVE_CONDITIONS:
+        scores = primary["relative_conditions"][name]
+        print(f"{name:32s} log loss {scores['log_loss']:.4f}  accuracy {scores['accuracy']:.3f}")
+    for label, key in (("Primary delta after feedback", "delta_after_feedback"),
+                       ("Relative prior delta after feedback", "relative_delta_after_feedback")):
+        low, high = primary[f"{key}_interval"]
+        print(f"{label:36s} {primary[key]:+.4f}  95% interval [{low:+.4f}, {high:+.4f}]")
     print(f"Wrote {args.output}")
 
 

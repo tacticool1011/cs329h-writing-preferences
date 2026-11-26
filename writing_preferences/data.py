@@ -250,6 +250,10 @@ def load(folder, strict=True):
         "repeat_answers": int((~np.isnan(repeats)).sum()),
         "writing_only_participants_ignored": sorted(set(emails) - set(participants)),
         "standardization": {"features": FEATURES, "mean": mean.tolist(), "sd": sd.tolist()},
+        # Where participants' writing sits on the drafts' scale. A mean far from
+        # zero is a shared gap between survey writing and the prepared drafts.
+        "writing_centers_on_draft_scale": {"mean": dict(zip(FEATURES, writing.mean(axis=0).tolist())),
+                                           "sd": dict(zip(FEATURES, writing.std(axis=0).tolist()))},
         "mean_absolute_feature_difference_within_pairs":
             dict(zip(FEATURES, np.abs(a - b).mean(axis=0).tolist())),
         "rater_agreement": rater_agreement(all_ratings),

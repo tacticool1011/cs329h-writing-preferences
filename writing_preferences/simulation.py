@@ -4,9 +4,11 @@ Simulated studies go through the same procedure as the real analysis: the
 population center is fitted from other participants, tau (and beta, when
 several candidates are given) is selected on the 8 and 4 split of learning
 choices, and the participant bootstrap refits and retunes in every resample.
-A grid over writing informativeness and choice noise reports how often the
-analysis detects a benefit, how often it reports one when none exists, and how
-often its interval contains the reference effect.
+A grid over writing informativeness, choice noise and a shared gap between how
+people write and what they prefer reports how often the analysis detects a
+benefit, how often it reports one when none exists, and how often its interval
+contains the reference effect. Every rate is given for the proposal's writing
+prior and for the relative writing prior.
 
 Every simulated study, including the reference studies, is an independent
 task. All tasks of all settings go to one pool of worker processes, and each
@@ -30,7 +32,7 @@ from scipy.special import expit
 
 from .core import choice_probability, design, log_loss
 from .data import DESIGN, Dataset, load_drafts
-from .evaluation import bootstrap, evaluate
+from .evaluation import COMPARISONS, bootstrap, evaluate
 from .priors import Tuner
 from .progress import bar, format_seconds, log, setup_logging
 
@@ -45,6 +47,7 @@ class Settings:
     true_beta: float = 1.0
     writing_signal: float = 0.8
     writing_noise: float = 0.25
+    writing_offset: float = 0.0
     order: int = 11
 
     def __post_init__(self):
@@ -69,7 +72,9 @@ def generate(settings, rng, stimuli=None):
     stimuli, a data.Drafts, fixes the draft pairs to the prepared ones; without
     it every study draws new random pairs. Writing centers interpolate between
     the population center and each ideal point, plus noise. They stand for the
-    average of a person's emails.
+    average of a person's emails. writing_offset then shifts everyone's written
+    length, in draft standard deviations, away from what they prefer. Negative
+    means people write shorter emails in the survey than they like to send.
     """
     population = np.array([0.4, -0.2, 0.3])
     theta = population + rng.normal(size=(settings.participants, 3))
@@ -84,6 +89,7 @@ def generate(settings, rng, stimuli=None):
         pair_ids, scenario = stimuli.pair_ids, stimuli.scenario
     writing = population + settings.writing_signal * (theta - population)
     writing += settings.writing_noise * rng.normal(size=theta.shape)
+    writing[:, 0] += settings.writing_offset
     p = np.array([choice_probability(a, b, t, settings.true_beta) for t in theta])
     labels = rng.binomial(1, p).astype(float)
     ds = Dataset(participants=tuple(f"S{i + 1:02d}" for i in range(settings.participants)),
@@ -107,7 +113,7 @@ def _reference_task(settings, stimuli, seed, ticks):
     result = evaluate(study.ds, tuner_for(study, settings, int(split_seed)),
                       true_probability=study.true_probability)
     ticks.put(1)
-    return result["expected_delta_after_feedback"], result["expected_delta_before_feedback"]
+    return tuple(result[f"expected_{key}"] for key in COMPARISONS)
 
 
 def _trial_task(settings, stimuli, seed, resamples, ticks):
@@ -120,14 +126,22 @@ def _trial_task(settings, stimuli, seed, resamples, ticks):
     boot = bootstrap(study.ds, tuner, resamples, int(boot_seed), jobs=1, keep_draws=True,
                      progress=lambda: ticks.put(1))
     return {
-        "delta_after_feedback": point["delta_after_feedback"],
-        "delta_before_feedback": point["delta_before_feedback"],
-        "after_interval": boot["delta_after_feedback_interval"],
-        "before_interval": boot["delta_before_feedback_interval"],
+        **{key: point[key] for key in COMPARISONS},
+        **{_interval_key(key): boot[f"{key}_interval"] for key in COMPARISONS},
         "endpoint_drift": _endpoint_drift(boot["delta_after_feedback_draws"]),
         "selected_tau_beta": [list(map(float, row)) for row in point["per_participant"]["tau_beta"]],
         "conditions": point["conditions"],
     }
+
+
+def _summary_name(key):
+    """delta_after_feedback -> after_feedback; relative_delta_... -> relative_..."""
+    return key.replace("delta_", "")
+
+
+def _interval_key(key):
+    """delta_after_feedback -> after_interval; relative_delta_... -> relative_after_interval"""
+    return key.replace("delta_", "").replace("feedback", "interval")
 
 
 class _Direct:
@@ -163,18 +177,21 @@ def _summarize(settings, seed, trials, reference_trials, resamples, reference, r
     summary = {"settings": asdict(settings), "seed": seed, "trials": trials,
                "reference_trials": reference_trials, "bootstrap_resamples": resamples,
                "reference": {}}
-    for column, name in enumerate(("after_feedback", "before_feedback")):
-        values = np.array([pair[column] for pair in reference])
+    for column, key in enumerate(COMPARISONS):
+        name = _summary_name(key)
+        values = np.array([row[column] for row in reference])
         effect = float(values.mean())
         summary["reference"][name] = {"effect": effect,
                                       "mc_se": float(values.std(ddof=1) / np.sqrt(len(values)))}
-        intervals = np.array([r[f"{name.split('_')[0]}_interval"] for r in records])
+        intervals = np.array([r[_interval_key(key)] for r in records])
         rate = float(np.mean(intervals[:, 1] < 0))
         summary[name] = {
             "benefit_detection_rate": rate,
             "detection_rate_mc_se": float(np.sqrt(rate * (1 - rate) / trials)),
             # With no individual information in writing, every detected benefit is a false one.
             "false_positive_rate": rate if settings.writing_signal == 0 else None,
+            # The interval lies entirely above zero: writing is reported to hurt.
+            "harm_detection_rate": float(np.mean(intervals[:, 0] > 0)),
             "approximate_interval_coverage": float(np.mean(
                 (intervals[:, 0] <= effect) & (effect <= intervals[:, 1]))),
             "mean_interval_width": float(np.mean(intervals[:, 1] - intervals[:, 0])),
@@ -228,13 +245,16 @@ def run_cells(cells, seed=329, trials=20, reference_trials=50, resamples=200, jo
             summary = _summarize(settings, seed, trials, reference_trials, resamples,
                                  results[c]["reference"], results[c]["trial"])
             summaries[c] = summary
-            after = summary["after_feedback"]
-            fpr = after["false_positive_rate"]
-            log.info(f"[{label}] setting done after {format_seconds(time.monotonic() - started[c])}: "
-                     f"reference delta {summary['reference']['after_feedback']['effect']:+.4f}, "
-                     f"detection rate {after['benefit_detection_rate']:.2f}"
-                     f"{f' (false positive rate {fpr:.2f})' if fpr is not None else ''}, "
-                     f"coverage {after['approximate_interval_coverage']:.2f}")
+            log.info(f"[{label}] setting done after {format_seconds(time.monotonic() - started[c])}")
+            for name, title in (("after_feedback", "proposal prior"),
+                                ("relative_after_feedback", "relative prior")):
+                after = summary[name]
+                fpr = after["false_positive_rate"]
+                log.info(f"[{label}]   {title}: "
+                         f"reference delta {summary['reference'][name]['effect']:+.4f}, "
+                         f"detection rate {after['benefit_detection_rate']:.2f}"
+                         f"{f' (false positive rate {fpr:.2f})' if fpr is not None else ''}, "
+                         f"coverage {after['approximate_interval_coverage']:.2f}")
 
     if jobs <= 1:
         ticks = _Direct(progress)
@@ -279,19 +299,23 @@ def calibration(settings, seed=329, trials=20, reference_trials=50, resamples=20
                      progress, stimuli)[0]
 
 
-def grid(base, writing_signals, true_betas, beta_candidates, **options):
-    """Run calibration across writing informativeness, choice noise and beta handling.
+def grid(base, writing_signals, true_betas, beta_candidates, writing_offsets=(0.0,), **options):
+    """Run calibration across writing informativeness, choice noise, beta handling
+    and the shared gap between written and preferred length.
 
     beta_candidates maps a label (for example fixed_at_1 or tuned) to the
     fitted beta candidates, so the report can show whether tuning beta helps.
     """
-    combinations = list(product(writing_signals, true_betas, beta_candidates.items()))
-    cells = [(f"signal {signal}, true beta {true_beta}, {label}",
-              replace(base, writing_signal=signal, true_beta=true_beta, betas=tuple(betas)))
-             for signal, true_beta, (label, betas) in combinations]
+    combinations = list(product(writing_signals, writing_offsets, true_betas,
+                                beta_candidates.items()))
+    cells = [(f"signal {signal}, length offset {offset:+g}, true beta {true_beta}, {label}",
+              replace(base, writing_signal=signal, writing_offset=offset, true_beta=true_beta,
+                      betas=tuple(betas)))
+             for signal, offset, true_beta, (label, betas) in combinations]
     summaries = run_cells(cells, **options)
-    return [{"writing_signal": signal, "true_beta": true_beta, "beta_handling": label, **summary}
-            for (signal, true_beta, (label, _)), summary in zip(combinations, summaries)]
+    return [{"writing_signal": signal, "writing_offset": offset, "true_beta": true_beta,
+             "beta_handling": label, **summary}
+            for (signal, offset, true_beta, (label, _)), summary in zip(combinations, summaries)]
 
 
 def context_diagnostic(seed=330, count=2000, strength=1.5, beta=1.0):
@@ -353,6 +377,10 @@ def main():
                         help="beta candidates for the tuned arm; pass nothing to run only beta = 1")
     parser.add_argument("--writing-signals", type=float, nargs="+", default=[0.0, 0.4, 0.8])
     parser.add_argument("--writing-noise", type=float, default=0.25)
+    parser.add_argument("--writing-offsets", type=float, nargs="+", default=[0.0, -1.0],
+                        help="shared shift of written length away from preferred length, in "
+                             "draft standard deviations; negative means people write shorter "
+                             "emails than they prefer")
     parser.add_argument("--true-betas", type=float, nargs="+", default=[0.5, 1.0, 2.0],
                         help="lower true beta means noisier choices")
     parser.add_argument("--drafts", type=Path,
@@ -377,7 +405,8 @@ def main():
     if args.tuned_betas:
         beta_candidates["tuned"] = tuple(args.tuned_betas)
 
-    cells = len(args.writing_signals) * len(args.true_betas) * len(beta_candidates)
+    cells = (len(args.writing_signals) * len(args.writing_offsets) * len(args.true_betas)
+             * len(beta_candidates))
     total = cells * evaluations_per_cell(args.trials, args.reference_trials, args.bootstrap)
     log.info(f"{cells} settings, {args.trials} studies each with {args.bootstrap} resamples, "
              f"{args.reference_trials} reference studies: {total} study evaluations "
@@ -385,7 +414,7 @@ def main():
     started = time.monotonic()
     with bar(total, "simulation") as progress:
         cell_results = grid(base, args.writing_signals, args.true_betas, beta_candidates,
-                            seed=args.seed, trials=args.trials,
+                            writing_offsets=args.writing_offsets, seed=args.seed, trials=args.trials,
                             reference_trials=args.reference_trials, resamples=args.bootstrap,
                             jobs=args.jobs, progress=progress.update, stimuli=stimuli)
     report = {
@@ -395,6 +424,11 @@ def main():
         "notes": ["Uses the real analysis's tau and beta selection and participant bootstrap.",
                   "The false positive rate is the detection rate when writing carries no "
                   "individual information (writing signal 0).",
+                  "after_feedback and before_feedback use the proposal's writing prior. "
+                  "relative_after_feedback and relative_before_feedback use the relative "
+                  "writing prior, which removes a gap shared by all participants.",
+                  "With a nonzero writing offset the proposal's prior can truly hurt, so "
+                  "check the reference effect's sign and the harm detection rate.",
                   "Increase trials, reference studies and resamples until the Monte Carlo "
                   "errors and endpoint drift are small relative to interval widths."],
         "grid": cell_results,

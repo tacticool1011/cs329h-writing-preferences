@@ -120,6 +120,28 @@ class SimulationTests(unittest.TestCase):
             self.assertEqual(first["records"], second["records"])
             self.assertEqual(first["reference"], second["reference"])
 
+    def test_writing_offset_shifts_written_length_only(self):
+        plain = generate(self.settings, np.random.default_rng(5))
+        shifted = generate(replace(self.settings, writing_offset=-1.0), np.random.default_rng(5))
+        assert_allclose(shifted.ds.writing - plain.ds.writing,
+                        np.tile([-1.0, 0, 0], (self.settings.participants, 1)), atol=1e-12)
+        assert_allclose(shifted.ds.labels, plain.ds.labels)
+
+    def test_grid_covers_offsets_and_reports_both_priors(self):
+        cells = grid(self.settings, [0.0], [1.0], {"fixed_at_1": (1.0,)}, writing_offsets=[0.0, -1.0],
+                     seed=2, trials=2, reference_trials=2, resamples=3)
+        self.assertEqual([cell["writing_offset"] for cell in cells], [0.0, -1.0])
+        for cell in cells:
+            for name in ("after_feedback", "before_feedback",
+                         "relative_after_feedback", "relative_before_feedback"):
+                self.assertIn("effect", cell["reference"][name])
+                self.assertTrue(0 <= cell[name]["harm_detection_rate"] <= 1)
+                self.assertIsNotNone(cell[name]["false_positive_rate"])
+            self.assertIn("relative_after_interval", cell["records"][0])
+        # A gap shared by everyone leaves the relative prior's reference effect alone.
+        self.assertAlmostEqual(cells[0]["reference"]["relative_after_feedback"]["effect"],
+                               cells[1]["reference"]["relative_after_feedback"]["effect"], places=2)
+
     def test_prepared_drafts_are_used_as_stimuli(self):
         with tempfile.TemporaryDirectory() as folder:
             synthetic.write(folder, seed=3, participants=4)
