@@ -1,0 +1,1656 @@
+participant,email_id,scenario,word_count,formality_r1,formality_r2,warmth_r1,warmth_r2,text
+n001,n001_e1,W1,94,4,4,4,4,"Subject: Request for feedback on term paper draft
+
+Dear Professor Hayes,
+
+I hope you're doing well. I've finished a full draft of my term paper on [topic] and would really appreciate any feedback you can offer before the deadline on [date]. I've attached the draft to this email.
+
+I'm particularly interested in whether my argument in the second section is clear and whether the structure flows well. If it's easier, I'm happy to stop by your office hours to talk it through instead.
+
+Thank you for your time and help.
+
+Best regards,
+Alex Morgan"
+n001,n001_e2,W2,69,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for Thursday at 2pm, and I need to ask if we can move our meeting. I'm sorry for the short notice.
+
+Could we meet Thursday morning or sometime on Friday instead? I'm flexible, so please let me know what works best for you and I'll update the calendar invite.
+
+Thanks for understanding.
+
+Best,
+Alex"
+n001,n001_e3,W3,71,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it because of a prior commitment. I wish I could be there!
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have a wonderful birthday and enjoy the dinner!
+
+Take care,
+Alex"
+n002,n002_e1,W1,97,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Lee,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have time to look it over, even brief comments would help a lot. I'm also happy to stop by office hours to talk through it if that's easier.
+
+Thank you for your time!
+
+Best,
+Alex Morgan"
+n002,n002_e2,W2,74,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for our meeting on Thursday at 2pm, and I need to ask if we can move it. Would Thursday morning, or anytime on Friday, work for you? I'm also flexible early next week if that suits you better.
+
+Sorry for the inconvenience, and thanks for understanding. Just let me know what works and I'll update the invite.
+
+Best,
+Alex"
+n002,n002_e3,W3,73,3,3,5,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, as I have a prior commitment that I can't move. I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Let me take you out for a drink or lunch next week! Have a wonderful birthday, and I hope the dinner is great.
+
+Talk soon,
+Alex"
+n003,n003_e1,W1,104,3,3,3,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and whether the evidence I use supports my thesis.
+
+If it's easier, I'm happy to stop by office hours to talk it over. I'd like to leave myself enough time to revise, so any comments you can share in the next few days would be a big help.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n003,n003_e2,W2,82,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday if that works better for you.
+
+If none of those fit, let me know what works on your end and I'll make it happen. Thanks for understanding, and apologies for the short notice.
+
+Best,
+Alex"
+n003,n003_e3,W3,65,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner. Unfortunately I can't make it on Saturday. I'm really bummed to miss it.
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have an amazing birthday, and I hope the dinner is a great night!
+
+Talk soon,
+Alex"
+n004,n004_e1,W1,100,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially interested in whether my argument in the second section is clear and whether the structure flows well.
+
+If it's easier, I'm happy to stop by office hours to talk it over. I'd like to have time to revise, so any comments you can share in the next few days would be a big help.
+
+Thank you so much for your time.
+
+Best,
+Alex"
+n004,n004_e2,W2,74,3,3,3,3,"Subject: Can we move Thursday's meeting?
+
+Hi John,
+
+Unfortunately a conflict has come up for our meeting on Thursday at 2pm, and I'm not going to be able to make it. Would it be possible to reschedule? I'm free Thursday morning, or anytime Friday if that works better for you.
+
+Sorry for the inconvenience, and thanks for being flexible. Just let me know what time suits you and I'll update the invite.
+
+Best,
+Alex"
+n004,n004_e3,W3,67,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I can't make it. I wish I could be there!
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have an amazing birthday, and I hope the dinner is a great night.
+
+Talk soon,
+Alex"
+n005,n005_e1,W1,101,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you could offer before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have time to look it over, even brief comments would be very helpful. I'm also happy to stop by office hours to discuss it if that's easier.
+
+Thank you so much for your time.
+
+Best,
+Alex Chen"
+n005,n005_e2,W2,69,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up for our meeting on Thursday at 2pm. Would it be possible to move it? I'm available Thursday morning, or anytime on Friday. If neither works, please let me know what suits you best and I'll make it work.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n005,n005_e3,W3,76,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I really wish I could be there to celebrate with you.
+
+I'd love to take you out for a drink or lunch soon to make up for it. Let me know when you're free. Have an amazing birthday, and I hope the dinner is a great one!
+
+Talk soon,
+Alex"
+n006,n006_e1,W1,103,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you can offer before the deadline. I've attached it to this email.
+
+I'm particularly unsure about whether my argument in the second section is clear and if the structure flows well. If you have time to look it over, even brief comments would be a big help. I'm also happy to stop by office hours to talk it through if that's easier.
+
+Thank you so much for your time.
+
+Best,
+Alex Morgan"
+n006,n006_e2,W2,72,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for Thursday at 2pm, and I need to ask if we can move our meeting. I'm sorry for the short notice.
+
+Would Thursday morning, or anytime Friday, work for you? I'm flexible and happy to work around your schedule. Just let me know what suits you best and I'll update the invite.
+
+Thanks for understanding.
+
+Best,
+Alex"
+n006,n006_e3,W3,70,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I wish I could be there.
+
+I'd love to make it up to you, so let me take you out for a drink or lunch sometime next week. Have a wonderful birthday, and I hope the dinner is amazing!
+
+Talk soon,
+Alex"
+n007,n007_e1,W1,96,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have time to look it over, even brief comments would be a big help. I'm happy to stop by office hours to discuss it if that's easier.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n007,n007_e2,W2,69,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for our meeting on Thursday at 2pm, and I need to ask if we can move it. I'm sorry for the short notice.
+
+Would Thursday morning or anytime Friday work for you? I'm flexible, so just let me know what suits your schedule best and I'll make it work.
+
+Thanks for understanding.
+
+Best,
+Alex"
+n007,n007_e3,W3,63,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I'd have loved to be there.
+
+I hope you have a fantastic night! Can I take you out for a drink or lunch sometime next week to celebrate properly? Happy early birthday!
+
+Take care,
+Alex"
+n008,n008_e1,W1,111,3,3,4,3,"Subject: Feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'd especially appreciate your thoughts on whether my main argument is clear and if the structure flows well. If you have any concerns about the sources or analysis, I'd like to hear those too.
+
+I know your time is limited, so any feedback you can give, even brief comments, would help a lot. I'm also happy to stop by office hours if that's easier.
+
+Thank you for your time.
+
+Best,
+Sam Taylor"
+n008,n008_e2,W2,67,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for our Thursday meeting at 2pm, and I need to ask if we can move it. I'm sorry for the short notice.
+
+Could we meet Thursday morning, or anytime Friday instead? I'm flexible, so please let me know what works best for your schedule and I'll adjust.
+
+Thanks for understanding.
+
+Best,
+Sam"
+n008,n008_e3,W3,77,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I can't make it. I have a prior commitment that I can't get out of.
+
+I wish I could be there to celebrate with you! I'd love to make it up to you. Let's get lunch or drinks next week, my treat. Happy early birthday, and I hope you have a fantastic night.
+
+Talk soon,
+Sam"
+n009,n009_e1,W1,90,3,3,4,3,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email. I'd especially appreciate your thoughts on the strength of my argument and whether the structure flows well.
+
+If it's easier to talk it through, I'm happy to stop by office hours. I know you're busy, so even brief comments would help a lot.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n009,n009_e2,W2,69,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for our meeting on Thursday at 2pm, and I need to ask if we can move it. I'm sorry for the short notice.
+
+Could we meet Thursday morning, or anytime Friday instead? I'm flexible, so let me know what works best for you and I'll send an updated invite.
+
+Thanks for understanding.
+
+Best,
+Alex"
+n009,n009_e3,W3,66,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I can't make it. I wish I could be there!
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have a great birthday, and I hope the dinner is a blast.
+
+Talk soon,
+Alex"
+n010,n010_e1,W1,118,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well. Any feedback on those areas, or anything else you notice, would be really helpful.
+
+I know this is a busy time of the semester, so please don't worry if you can't get to it in full. If it's easier, I'm also happy to stop by office hours to talk it through.
+
+Thank you so much for your time.
+
+Best,
+Alex"
+n010,n010_e2,W2,77,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time?
+
+I'm free Thursday after 4pm, or anytime on Friday. If neither works, please let me know what suits you and I'll make it work.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n010,n010_e3,W3,78,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I have a prior commitment that I can't move, and I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Let me take you out for a drink or lunch next week, my treat. Have a wonderful birthday, and I hope the dinner is great!
+
+Talk soon,
+Alex"
+n011,n011_e1,W1,103,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Lee,
+
+I hope you're doing well. I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'd especially appreciate your thoughts on the strength of my argument and whether the structure flows well. If there's anything that needs major revision, I'd like to know soon enough to fix it.
+
+If it's easier, I'm also happy to stop by office hours to talk it through. Thank you so much for your time.
+
+Best,
+Alex"
+n011,n011_e2,W2,82,3,3,3,3,"Subject: Request to reschedule Thursday's 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time?
+
+I'm free Thursday after 4pm or anytime on Friday if either works for you. I'm also happy to work around your schedule if you suggest a different time.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n011,n011_e3,W3,67,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I really wish I could be there.
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have an amazing birthday, and I hope the dinner is great!
+
+Take care,
+Alex"
+n012,n012_e1,W1,118,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Lee,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'd especially appreciate your thoughts on whether my main argument comes across clearly and if the structure of the sections makes sense. If there are any sources I should add, I'd be glad to hear that too.
+
+I know this is a busy time, so please don't worry if you can only give brief comments. If it's easier, I'm also happy to stop by office hours to talk it through.
+
+Thank you for your time and help.
+
+Best,
+Alex"
+n012,n012_e2,W2,82,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time?
+
+I'm free Thursday morning, or anytime Friday if that works better for you. If neither suits, let me know what's good on your end and I'll make it work.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n012,n012_e3,W3,72,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I have a prior commitment that I can't move.
+
+I'm really sorry to miss it. I hope you have a great night! I'd love to take you out for a drink or lunch soon to celebrate properly. Let me know when you're free.
+
+Happy birthday!
+
+Alex"
+n013,n013_e1,W1,102,4,4,4,4,"Subject: Request for Feedback on Term Paper Draft
+
+Dear Professor Miller,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you can offer before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument is clear and well supported, and whether the structure flows logically. If you have time to look at it, even brief comments would help a lot. I'm also happy to stop by office hours to talk it over if that's easier.
+
+Thank you very much for your time.
+
+Best regards,
+Alex Chen"
+n013,n013_e2,W2,82,3,3,3,3,"Subject: Request to Reschedule Thursday 2pm Meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or any time Friday if that works better for you.
+
+If neither of those suits you, let me know what times are open and I'll work around them. Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n013,n013_e3,W3,74,3,3,5,5,"Subject: Saturday Dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I really wish I could be there.
+
+I'd love to take you out for a drink or lunch sometime in the next couple of weeks to celebrate properly. Let me know what works for you. I hope you have a fantastic night, and happy birthday!
+
+Take care,
+Alex"
+n014,n014_e1,W1,93,3,3,3,3,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to see if you'd be willing to take a look before the deadline. I'm especially unsure about whether my argument in the second section is clear enough and if the structure flows well.
+
+I've attached the draft. If it's easier, I'm also happy to stop by office hours to talk through it. Any feedback you can give before next Friday would be a big help.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n014,n014_e2,W2,62,3,3,3,3,"Subject: Can we move Thursday's 2pm meeting?
+
+Hi John,
+
+Something has come up that conflicts with our meeting on Thursday at 2pm. Would it be possible to reschedule? I'm free Thursday after 4pm, or anytime Friday morning. If neither works, let me know what suits you best and I'll make it work.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n014,n014_e3,W3,64,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, as I have a prior commitment that I can't move. I'm really sorry to miss it.
+
+I'd love to take you out for a drink or lunch sometime soon to celebrate properly. Have an amazing birthday, and enjoy the dinner!
+
+Best,
+Alex"
+n015,n015_e1,W1,100,3,3,3,3,"Subject: Feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you could give before the deadline on December 12. I've attached it to this email.
+
+I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well. If you have time to look at those parts, that would be very helpful. I'm also happy to stop by office hours to talk it through if that's easier.
+
+Thank you for your time.
+
+Best,
+Sam Taylor"
+n015,n015_e2,W2,70,3,3,3,3,"Subject: Request to reschedule Thursday's meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday if that works better for you.
+
+Let me know what suits your schedule and I'll update the invite. Thanks for understanding.
+
+Best,
+Sam"
+n015,n015_e3,W3,68,3,3,5,5,"Subject: Re: Your birthday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Can I take you out for lunch or drinks next week? Have an amazing birthday, and I hope the dinner is a great night!
+
+Talk soon,
+Sam"
+n016,n016_e1,W1,86,3,3,3,3,"Subject: Feedback on term paper draft
+
+Hi Professor Lee,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and if the structure flows well.
+
+If it's easier, I'm happy to stop by office hours to talk it over. Any comments you can give me before the deadline would be very helpful.
+
+Thank you for your time.
+
+Best,
+Alex"
+n016,n016_e2,W2,62,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately, a conflict has come up on Thursday at 2pm, and I need to ask if we can move our meeting. Would Thursday morning, or anytime Friday, work for you? I'm also happy to work around your schedule if another time is better.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n016,n016_e3,W3,65,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I wish I could be there!
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Hope you have a fantastic night, and happy birthday!
+
+Best,
+Alex"
+n017,n017_e1,W1,119,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'd especially appreciate your thoughts on whether my argument in the second section is clear and whether the overall structure works. If you have time for only a quick read, even high-level comments would be a big help.
+
+I know this is a busy time of the semester, so please don't worry if you can't get to it. If it's easier, I'm also happy to stop by office hours to talk it through.
+
+Thank you for your time!
+
+Best,
+Alex"
+n017,n017_e2,W2,81,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up for our Thursday meeting at 2pm, and I won't be able to make it. Would it be possible to move it to another time?
+
+I'm free Thursday morning, or anytime Friday if that works better for you. I'm also happy to work around your schedule if neither of those is convenient.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n017,n017_e3,W3,81,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I wish I could be there!
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch sometime in the next couple of weeks? My treat.
+
+Have an amazing birthday, and I hope the dinner is great. Say hi to everyone for me!
+
+Talk soon,
+Alex"
+n018,n018_e1,W1,97,4,4,4,4,"Subject: Request for feedback on term paper draft
+
+Dear Professor Miller,
+
+I hope you're doing well. I've finished a full draft of my term paper on [topic] and would really appreciate your feedback before the deadline on [date]. I've attached the draft to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If it's easier, I'm happy to come by during office hours to talk it over instead.
+
+Thank you for your time. I know it's a busy point in the semester.
+
+Best regards,
+Alex"
+n018,n018_e2,W2,73,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm available Thursday after 4pm, or anytime Friday morning. If neither works, let me know what suits you and I'll make it fit.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n018,n018_e3,W3,63,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, as I have a prior commitment I can't move. I'm really sorry to miss it.
+
+I'd love to take you out to celebrate another time soon. Let me know when you're free. Have a great night, and happy birthday!
+
+Best,
+Alex"
+n019,n019_e1,W1,100,3,3,3,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Allen,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well.
+
+If it's easier, I'm also happy to stop by office hours to talk it through. I'd like to have time to revise, so any comments you can share in the next few days would be a big help.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n019,n019_e2,W2,73,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for our meeting on Thursday at 2pm, and I'm hoping we can move it. Would Thursday morning, or any time on Friday, work for you? I'm also flexible early next week if that suits your schedule better.
+
+Sorry for the inconvenience, and thanks for understanding. Let me know what works best and I'll update the invite.
+
+Best,
+Alex"
+n019,n019_e3,W3,70,3,3,5,5,"Subject: Re: Birthday dinner on Saturday
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner. I'm really sorry, but I can't make it on Saturday. I wish I could be there!
+
+I'd love to make it up to you. Can I take you out for a drink or lunch sometime next week to celebrate? Have a great time on Saturday, and happy early birthday!
+
+Take care,
+Alex"
+n020,n020_e1,W1,104,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask whether you'd be willing to look it over before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well overall.
+
+If it's easier to talk it through, I'm happy to stop by office hours instead. I know it's a busy time of the semester, so I appreciate any feedback you have time to give, even brief comments.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n020,n020_e2,W2,70,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately, a conflict has come up for our Thursday 2pm meeting, and I'd like to ask if we could move it. I could meet any time Thursday morning, or anytime on Friday. If neither works, I'm happy to work around your schedule.
+
+Sorry for the inconvenience, and thanks for being flexible. Let me know what works best for you.
+
+Best,
+Alex"
+n020,n020_e3,W3,76,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I wish I could be there to celebrate with you.
+
+I'd love to take you out for a drink or lunch sometime soon to make up for it. Let me know when you're free. Have an amazing birthday, and I hope the dinner is great!
+
+Talk soon,
+Alex"
+n021,n021_e1,W1,109,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email.
+
+I'm most interested in whether my argument is clear and whether the structure flows well. If you have time to look at the introduction and conclusion in particular, that would be very helpful.
+
+I know this is a busy time of the semester, so please don't worry if you can only give brief comments. If it's easier, I'm also happy to stop by office hours to talk it through.
+
+Thank you for your time.
+
+Best,
+Sam"
+n021,n021_e2,W2,76,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it?
+
+I'm free Thursday morning, or anytime on Friday if that works better for you. I'm also happy to go with another time that suits your schedule.
+
+Apologies for the inconvenience, and thanks for understanding.
+
+Best,
+Sam"
+n021,n021_e3,W3,75,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, as I have a prior commitment that I can't move. I'm really sorry to miss it.
+
+I'd love to take you out for a drink or lunch sometime soon to celebrate properly. Let me know what week works for you.
+
+Have an amazing birthday, and I hope the dinner is great!
+
+Best,
+Sam"
+n022,n022_e1,W1,118,3,3,3,4,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well. I've attached the draft to this email.
+
+If it's easier, I'm also happy to stop by office hours to talk it through. I know you're busy, so even brief comments would be a big help. I'd like to have time to revise, so feedback by early next week would be ideal, but anything you can offer is appreciated.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n022,n022_e2,W2,79,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday if either works for you. I'm also happy to take another time that suits your schedule better.
+
+Let me know what works, and I'll update the invite. Thanks for understanding.
+
+Best,
+Alex"
+n022,n022_e3,W3,81,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it because of a prior commitment I can't move. I'm really sorry to miss it, as I would have loved to celebrate with you.
+
+I'd love to take you out for a drink or lunch sometime soon to make up for it. Have a wonderful birthday, and I hope the dinner is a great night!
+
+Best,
+Alex"
+n023,n023_e1,W1,109,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email. I'm especially interested in whether my argument in the second section is clear and whether the structure flows well.
+
+If it's easier, I'm also happy to stop by office hours to talk it through. I know it's a busy time of the semester, so I appreciate any feedback you're able to give, even if it's just on a few sections.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n023,n023_e2,W2,74,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to Friday morning or sometime early next week? I'm flexible and can work around your schedule.
+
+Let me know what works for you, and I'll send an updated invite. Thanks for understanding.
+
+Best,
+Alex"
+n023,n023_e3,W3,68,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I wish I could be there!
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have an amazing birthday, and I hope the dinner is great.
+
+Talk soon,
+Alex"
+n024,n024_e1,W1,102,3,3,3,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Allen,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well overall.
+
+If it's easier, I'm happy to stop by office hours to talk it over. I'd like to leave myself enough time to revise, so any comments you can share in the next few days would be a big help.
+
+Thank you for your time.
+
+Best,
+Sam Taylor"
+n024,n024_e2,W2,70,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday if that works better for you.
+
+Let me know what suits your schedule and I'll update the invite. Thanks for understanding.
+
+Best,
+Sam"
+n024,n024_e3,W3,63,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, as I have a prior commitment that I can't move. I'm really sorry to miss it.
+
+I'd love to take you out to celebrate another time soon, maybe the following week? Have a wonderful night, and happy birthday!
+
+Best,
+Sam"
+n025,n025_e1,W1,107,3,3,3,3,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'm especially interested in your thoughts on whether my argument in the second section is clear and whether the evidence I've used is strong enough. Any comments on structure or areas to cut would also help.
+
+If it's easier, I'm happy to stop by office hours to talk through it instead. I know you're busy, so I appreciate any time you can give me.
+
+Thank you,
+Alex Morgan"
+n025,n025_e2,W2,75,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it?
+
+I'm free Thursday after 4pm, or anytime Friday. If none of those work, let me know what suits you and I'll adjust on my end.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n025,n025_e3,W3,78,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, and I'm really sorry to miss it. I was looking forward to celebrating with you.
+
+I'd love to make it up to you. Can I take you out for a drink or lunch sometime next week? Have a wonderful birthday, and I hope the dinner is great. Say hi to everyone for me!
+
+Talk soon,
+Alex"
+n026,n026_e1,W1,95,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Lee,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email.
+
+I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well. If you have time to look it over, even brief comments would help a lot. I'm also happy to stop by office hours to discuss it if that's easier.
+
+Thank you so much for your time.
+
+Best,
+Alex"
+n026,n026_e2,W2,76,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime on Friday if either works for you. I'm also happy to go with another time that suits your schedule.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n026,n026_e3,W3,67,3,3,5,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I really wish I could be there to celebrate with you.
+
+I'd love to make it up to you. Let me take you out for a drink or lunch sometime next week. Have a wonderful night, and happy birthday!
+
+Best,
+Alex"
+n027,n027_e1,W1,100,4,4,4,4,"Subject: Feedback on term paper draft
+
+Dear Professor Miller,
+
+I hope you're doing well. I've finished a full draft of my term paper on [topic] and would really appreciate your feedback before the deadline on [date]. I've attached it to this email.
+
+I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well. If you have time to look at it, even brief comments would be very helpful. I'm also happy to stop by office hours to discuss it if that's easier.
+
+Thank you so much for your time.
+
+Best regards,
+Alex"
+n027,n027_e2,W2,71,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday if that works better for you. I'm happy to work around your schedule.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n027,n027_e3,W3,82,3,3,5,5,"Subject: Re: Your birthday dinner on Saturday
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner. Unfortunately, I won't be able to make it on Saturday, and I'm really sorry to miss it. I was looking forward to celebrating with you.
+
+I'd love to make it up to you. Can I take you out for a drink or lunch sometime next week? Have an amazing birthday, and I hope the dinner is a great one!
+
+Talk soon,
+Alex"
+n028,n028_e1,W1,98,3,3,3,3,"Subject: Feedback on term paper draft
+
+Hi Professor Smith,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to give me some feedback before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have time to look it over, even brief comments would be a big help. I'm also happy to stop by office hours to talk it through if that's easier.
+
+Thank you for your time.
+
+Best,
+Alex Johnson"
+n028,n028_e2,W2,76,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up on Thursday at 2pm, and I need to ask if we can move our meeting. I'm sorry for the short notice.
+
+Would sometime Thursday morning or anytime Friday work for you? I'm flexible, so I'm happy to work around your calendar. If it's easier, just send a time that suits you and I'll make it work.
+
+Thanks for understanding.
+
+Best,
+Alex"
+n028,n028_e3,W3,77,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I can't make it. I wish I could be there to celebrate with you.
+
+I'd love to take you out for a drink or lunch sometime soon to make up for it. Let me know what week works for you. Have an amazing birthday, and I hope the dinner is a great night!
+
+Talk soon,
+Alex"
+n029,n029_e1,W1,107,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Lee,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and if the structure makes sense overall. If you have time to look at it in the next week or so, that would give me enough time to revise. I'm also happy to stop by office hours to talk it through if that's easier.
+
+Thank you very much for your time.
+
+Best regards,
+Alex"
+n029,n029_e2,W2,73,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning or any time on Friday, but I'm happy to work around your schedule if another time suits you better.
+
+Apologies for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n029,n029_e3,W3,72,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, as I have a prior commitment I can't move. I'm really sorry to miss it!
+
+I'd love to celebrate with you another time. Can I take you out for lunch or drinks next week? Have an amazing birthday, and I hope the dinner is a great one.
+
+Take care,
+Alex"
+n030,n030_e1,W1,119,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Lee,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email.
+
+I'm especially unsure about whether my argument in the second section is clear and if the evidence I use supports my thesis. If you have time to look over it, any comments on structure or content would be very helpful. I'm also happy to stop by office hours to talk it through if that's easier.
+
+I know it's a busy time of the semester, so thank you for considering this. Even brief feedback would help a lot.
+
+Best regards,
+Alex Morgan"
+n030,n030_e2,W2,87,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately, a conflict has come up for our meeting on Thursday at 2pm, and I need to ask if we can move it. I'm sorry for the short notice.
+
+Would sometime on Friday work for you? I'm free any time before noon or after 2pm. If Friday doesn't suit, I'm happy to work around your schedule early next week as well.
+
+Let me know what works best and I'll send an updated invite. Thanks for understanding.
+
+Best,
+Alex"
+n030,n030_e3,W3,73,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it because of a prior commitment I can't get out of.
+
+I hate missing it, and I hope you have a great night with good food and great company. Could we get together the following week to celebrate? Dinner's on me.
+
+Happy early birthday!
+
+Alex"
+n031,n031_e1,W1,97,3,3,3,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my thesis is clear and whether the argument in the second half holds together. If you have time to look at it, even brief comments would help a lot. I'm also happy to stop by office hours to talk it over if that's easier.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n031,n031_e2,W2,67,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for Thursday at 2pm, and I need to ask if we can move our meeting. I'm sorry for the short notice.
+
+Could we do Thursday morning, or anytime Friday? I'm flexible, so please let me know what works best for you and I'll send an updated invite.
+
+Thanks for understanding.
+
+Best,
+Alex"
+n031,n031_e3,W3,63,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner. Unfortunately I won't be able to make it on Saturday, and I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have a great night, and happy birthday!
+
+Talk soon,
+Alex"
+n032,n032_e1,W1,100,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you could offer before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have time to look at it, even brief comments would be very helpful. I'm happy to stop by office hours to talk it over if that's easier.
+
+Thank you so much for your time.
+
+Best,
+Sam"
+n032,n032_e2,W2,74,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday after 4pm, or anytime on Friday morning. If neither works, let me know what suits you and I'll make it work.
+
+Apologies for the inconvenience, and thanks for understanding.
+
+Best,
+Sam"
+n032,n032_e3,W3,78,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I have a prior commitment that I can't move.
+
+I hate to miss it! Happy early birthday, and I hope you have a great night. Let's catch up soon. I'd love to take you out for a drink or lunch to celebrate once things settle down.
+
+Take care,
+Sam"
+n033,n033_e1,W1,89,4,4,4,4,"Subject: Feedback on term paper draft
+
+Dear Professor Miller,
+
+I hope you're doing well. I've finished a full draft of my term paper on [topic] and would really appreciate any feedback you could offer before the deadline on [date]. I've attached the draft to this email.
+
+I'm especially interested in whether my argument is clear and well supported, and whether the structure makes sense. If it's easier, I'm happy to stop by office hours to talk it through instead.
+
+Thank you so much for your time.
+
+Best regards,
+Alex"
+n033,n033_e2,W2,75,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday after 4pm, or anytime on Friday. If neither works, please let me know what suits you best and I'll make it work.
+
+Apologies for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n033,n033_e3,W3,62,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Let me take you out for a drink or lunch next week. Have a wonderful night, and happy birthday!
+
+Take care,
+Alex"
+n034,n034_e1,W1,100,3,3,3,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and if the structure flows well.
+
+If it's easier, I'm happy to stop by office hours to talk it over. I'd like to leave myself enough time to revise, so any comments you can share in the next few days would be very helpful.
+
+Thank you for your time.
+
+Best,
+Maya Chen"
+n034,n034_e2,W2,72,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday after 4pm or anytime on Friday morning, but I'm happy to work around your schedule.
+
+Let me know what works best for you. Thanks for understanding.
+
+Best,
+Maya"
+n034,n034_e3,W3,72,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it because of a prior commitment. I'm really sorry to miss it.
+
+I hope you have a wonderful night. I'd love to take you out for a drink or lunch sometime next week to celebrate properly. Let me know what works for you!
+
+Happy early birthday,
+Maya"
+n035,n035_e1,W1,107,4,4,4,4,"Subject: Request for feedback on term paper draft
+
+Dear Professor Miller,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you could give me before the deadline on December 12. I've attached the draft to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have any other suggestions, I'd be glad to hear them. I'm also happy to stop by office hours if it's easier to talk it through in person.
+
+Thank you so much for your time.
+
+Best regards,
+Alex Johnson"
+n035,n035_e2,W2,70,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday after 4pm, or anytime on Friday. If neither works, I'm happy to work around your schedule.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n035,n035_e3,W3,75,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it because of a prior commitment. I hate to miss it!
+
+I'd love to celebrate with you another time. Let me take you out for a drink or lunch next week. Have an amazing birthday, and I hope the dinner is a great night!
+
+Talk soon,
+Alex"
+n036,n036_e1,W1,110,3,3,3,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email. I'd especially appreciate your thoughts on whether my argument in the second section is clear and whether the structure flows well.
+
+I know this is a busy time of the semester, so please let me know if it would be easier to go over it briefly during office hours instead. I'm happy to revise based on whatever feedback you can give.
+
+Thank you for your time.
+
+Best,
+Sam Taylor"
+n036,n036_e2,W2,78,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday after 4pm, or anytime on Friday morning. If neither of those works, let me know what suits you and I'll make it work.
+
+Thanks for understanding, and sorry again for the inconvenience.
+
+Best,
+Sam"
+n036,n036_e3,W3,80,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it because I have a prior commitment that I can't get out of. I'm really sorry to miss it.
+
+I'd love to take you out for a drink or lunch to celebrate sometime soon, my treat. Let me know what your schedule looks like. Have a fantastic birthday and enjoy the dinner!
+
+Talk soon,
+Sam"
+n037,n037_e1,W1,111,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper on [topic] and wanted to ask if you'd be willing to take a look before the deadline on [date]. I've attached it here.
+
+I'd especially appreciate your thoughts on whether my main argument is clear and if the structure flows well. If you have time for a quick comment or two, even just on the introduction and conclusion, that would be really helpful.
+
+I know this is a busy time of the semester, so thank you for considering it. I'm also happy to stop by office hours if that's easier.
+
+Best,
+Alex Morgan"
+n037,n037_e2,W2,74,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday if that works better for you. I'm also happy to go with whatever time suits your schedule.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n037,n037_e3,W3,68,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it because of a prior commitment. I'm bummed to miss it!
+
+I'd love to celebrate with you another time. Let me take you out for a drink or lunch next week. Have a wonderful birthday and enjoy the night!
+
+Best,
+Alex"
+n038,n038_e1,W1,102,4,4,4,3,"Subject: Request for feedback on term paper draft
+
+Dear Professor Miller,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you can offer before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the main section is clear and whether the structure flows well. If you have time to look it over, even brief comments would be very helpful. I'm also happy to stop by office hours to discuss it if that's easier.
+
+Thank you very much for your time.
+
+Best regards,
+Alex Chen"
+n038,n038_e2,W2,75,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time? I'm free Thursday morning, or anytime Friday if that works better for you. I'm also happy to work around your schedule.
+
+Thanks for understanding, and sorry for the inconvenience.
+
+Best,
+Alex"
+n038,n038_e3,W3,85,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I really wish I could be there to celebrate with you.
+
+I'd love to make it up to you. Let me take you out for a drink or lunch sometime in the next couple of weeks. Just let me know what works for you.
+
+Have an amazing birthday, and I hope the dinner is a great time!
+
+Best,
+Alex"
+n039,n039_e1,W1,105,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email. I'd especially appreciate your thoughts on whether my main argument comes through clearly and if the structure of the middle sections works.
+
+If it's easier, I'm also happy to stop by office hours to talk it over. I know this is a busy time of the semester, so whatever feedback you have time for would be really helpful.
+
+Thank you for your time!
+
+Best,
+Alex Morgan"
+n039,n039_e2,W2,76,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday if that works better for you. I'm also happy to go with any other time that suits your schedule.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n039,n039_e3,W3,83,3,3,5,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately I can't make it, as I have a prior commitment that I can't move. I'm really sorry to miss it, since I would have loved to celebrate with you.
+
+I'd love to take you out for a drink or lunch sometime next week to make up for it. Let me know what works for you. Have a great birthday and enjoy the dinner!
+
+Best,
+Alex"
+n040,n040_e1,W1,117,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Lee,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'm especially interested in your thoughts on whether my argument in the second section is clear and whether the structure flows well. If you have any other suggestions, I'd be glad to hear them.
+
+I know this is a busy time of the semester, so please let me know if it would be easier to go over it during office hours instead. Even brief comments would be a big help.
+
+Thank you for your time.
+
+Best,
+Alex Morgan"
+n040,n040_e2,W2,80,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time?
+
+I'm free Thursday morning or anytime Friday if either of those works for you. I'm also happy to work around your schedule if another time is better.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n040,n040_e3,W3,68,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I really wish I could be there.
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? My treat.
+
+Have an amazing birthday, and I hope the dinner is great!
+
+Talk soon,
+Alex"
+n041,n041_e1,W1,104,3,3,3,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and whether the structure flows well.
+
+If it's easier, I'd also be happy to stop by office hours to go over it in person. I'd like to leave enough time to revise, so any comments you can share in the next few days would be a big help.
+
+Thank you for your time.
+
+Best,
+Sam Taylor"
+n041,n041_e2,W2,69,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime Friday, but I'm happy to work around your schedule.
+
+Let me know what works best for you. Thanks for understanding.
+
+Best,
+Sam"
+n041,n041_e3,W3,75,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately I won't be able to make it, as I have a prior commitment that I can't move. I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Let me take you out for a drink or lunch next week. Have a wonderful birthday, and I hope the dinner is great!
+
+Best,
+Sam"
+n042,n042_e1,W1,88,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I hope you're doing well. I've finished a full draft of my term paper on [topic] and would really appreciate any feedback you can offer before the deadline on [date].
+
+I've attached the draft. I'm especially unsure about whether my argument in section 3 is clear and if the structure flows well. If it's easier, I'm happy to stop by office hours to talk it through instead.
+
+Thank you so much for your time.
+
+Best,
+Maya Chen"
+n042,n042_e2,W2,72,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for our meeting on Thursday at 2pm, and I need to ask if we can move it. I'm free Thursday morning, or anytime Friday if either of those works better for you. I'm also happy to work around your schedule if you have other times in mind.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Maya"
+n042,n042_e3,W3,64,3,3,5,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately I won't be able to make it because of a prior commitment. I'm really sorry to miss it!
+
+I hope you have a fantastic night. Let's get together soon after so I can take you out for a belated birthday drink. Happy birthday!
+
+Best,
+Maya"
+n043,n043_e1,W1,99,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I hope your week is going well. I've finished a full draft of my term paper and would really appreciate any feedback you can offer before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have time to look it over, even brief comments would help a lot. I'm also happy to stop by office hours if that's easier.
+
+Thank you so much for your time.
+
+Best,
+Sam"
+n043,n043_e2,W2,67,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for Thursday at 2pm, and I need to ask if we can move our meeting. I'm sorry for the short notice.
+
+Could we meet Thursday morning, or anytime Friday instead? I'm flexible, so please let me know what works best for you and I'll adjust my calendar.
+
+Thanks for understanding.
+
+Best,
+Sam"
+n043,n043_e3,W3,68,3,3,5,5,"Subject: Birthday dinner on Saturday
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner. Unfortunately I won't be able to make it on Saturday, and I'm really bummed about it.
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have an amazing birthday, and I hope the dinner is great!
+
+Talk soon,
+Sam"
+n044,n044_e1,W1,88,3,3,4,3,"Subject: Request for feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and if the structure flows well.
+
+If it's easier, I'm happy to stop by office hours to go over it in person. Any comments you have time for would be a big help.
+
+Thank you for your time,
+Alex Morgan"
+n044,n044_e2,W2,76,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time? I'm free Thursday morning, or anytime Friday if that works better for you.
+
+Let me know what suits your schedule, and I'll send an updated invite. Apologies for the inconvenience.
+
+Thanks,
+Alex"
+n044,n044_e3,W3,62,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Let me take you out for a drink or lunch next week? Have a wonderful birthday and enjoy the night!
+
+Best,
+Alex"
+n045,n045_e1,W1,112,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Rivera,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'd especially appreciate your thoughts on whether my argument is clear and whether the structure of the paper flows well. If you have time for only a quick read, even high-level comments would help a lot.
+
+I know it's a busy time of the semester, so please let me know if it would be easier to go over it during office hours instead. Thank you so much for your time.
+
+Best,
+Alex Morgan"
+n045,n045_e2,W2,79,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time?
+
+I'm free Thursday morning, or anytime Friday if that works better for you. I'm also happy to work around your schedule if neither of those suits.
+
+Sorry for the inconvenience, and thanks for understanding.
+
+Best,
+Alex"
+n045,n045_e3,W3,81,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately I won't be able to make it, as I have a prior commitment that I can't get out of. I'm really sorry to miss it!
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch sometime next week? Have an amazing birthday, and I hope the dinner is a great one.
+
+Take care,
+Alex"
+n046,n046_e1,W1,115,3,3,4,4,"Subject: Feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I've finished a full draft of my term paper and wanted to ask if you'd be willing to take a look before the deadline. I've attached it to this email.
+
+I'd especially appreciate your thoughts on whether my main argument is clear and whether the structure of the second half flows well. If you have time for only a quick read, even high-level comments would be a big help.
+
+I know it's a busy time of the semester, so please let me know if it would be easier to go over it during office hours instead. Thank you so much for your time.
+
+Best,
+Sam Taylor"
+n046,n046_e2,W2,87,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it to another time? I'm free Thursday morning, or anytime on Friday if that works better for you.
+
+If none of those fit, feel free to suggest a time that suits your schedule and I'll make it work. Apologies for the inconvenience, and thanks for understanding.
+
+Best,
+Sam"
+n046,n046_e3,W3,80,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it, as I have another commitment that I can't move. I'm really sorry to miss it.
+
+I hope you have a fantastic night! I'd love to take you out for a drink or a meal to celebrate when we're both free. Let me know what your schedule looks like next week.
+
+Happy early birthday!
+
+Sam"
+n047,n047_e1,W1,104,4,4,4,4,"Subject: Request for feedback on term paper draft
+
+Dear Professor Miller,
+
+I hope you're doing well. I've finished a full draft of my term paper on [topic] and would really appreciate any feedback you could offer before the deadline on [date]. I've attached the draft to this email.
+
+I'm especially interested in whether my argument is clear and well supported, and whether the structure flows well. If there are any sections you think need more work, please let me know.
+
+I'm also happy to stop by office hours to discuss it if that's easier. Thank you so much for your time.
+
+Best regards,
+Alex"
+n047,n047_e2,W2,74,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry for the short notice, but a conflict has come up for our meeting on Thursday at 2pm, and I won't be able to make it. Would it be possible to move it to another time? I'm free Thursday morning, or anytime on Friday. If neither works, I'm happy to work around your schedule.
+
+Thanks for understanding, and apologies for the inconvenience.
+
+Best,
+Alex"
+n047,n047_e3,W3,72,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it because of a prior commitment, and I'm really sorry to miss it.
+
+I hope you have a fantastic night. I'd love to take you out for a drink or lunch soon to celebrate properly. Let me know when you're free!
+
+Happy birthday, and talk soon,
+Alex"
+n048,n048_e1,W1,99,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Lee,
+
+I hope you're doing well. I've finished a full draft of my term paper and would really appreciate any feedback you have before the deadline. I've attached it to this email.
+
+I'm especially interested in whether my argument in the second section is clear and whether the structure flows well. If you have time to look it over, even brief comments would help a lot. I'm happy to stop by office hours to talk it through if that's easier.
+
+Thank you so much for your time.
+
+Best,
+Alex"
+n048,n048_e2,W2,76,3,3,3,3,"Subject: Can we reschedule Thursday's meeting?
+
+Hi John,
+
+Unfortunately a conflict has come up for Thursday at 2pm, and I need to ask if we can move our meeting. Would Friday morning work for you, or any time on Thursday before noon? I'm also flexible early next week if that's better.
+
+Sorry for the short notice, and thanks for understanding. Just let me know what works on your end and I'll update the invite.
+
+Best,
+Alex"
+n048,n048_e3,W3,74,3,3,4,4,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner. Unfortunately I won't be able to make it on Saturday. I have a prior commitment I can't move, and I'm really sorry to miss it.
+
+I'd love to celebrate with you another time. Can I take you out for a drink or lunch next week? Have an amazing birthday, and I hope the dinner is great!
+
+Best,
+Alex"
+n049,n049_e1,W1,89,3,3,3,3,"Subject: Feedback on term paper draft
+
+Hi Professor Lee,
+
+I've finished a full draft of my term paper and would really appreciate your feedback before the deadline. I've attached it to this email. I'm especially unsure about whether my argument in the second section is clear and if the structure flows well.
+
+If it's easier, I'm happy to stop by office hours to talk it through. Any comments you can share in the next few days would give me time to revise.
+
+Thank you for your time.
+
+Best,
+Alex"
+n049,n049_e2,W2,74,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+Unfortunately a conflict has come up for our meeting on Thursday at 2pm, and I need to ask if we can move it. Would Thursday morning, or any time on Friday, work for you? I'm also flexible early next week if that's better.
+
+Sorry for the inconvenience, and thanks for understanding. Just let me know what suits you and I'll update the invite.
+
+Best,
+Alex"
+n049,n049_e3,W3,70,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thank you so much for inviting me to your birthday dinner on Saturday. I'm really sorry, but I won't be able to make it. I wish I could be there to celebrate with you.
+
+I'd love to take you out for a drink or lunch soon to make up for it. Have an amazing birthday, and I hope the dinner is great!
+
+Talk soon,
+Alex"
+n050,n050_e1,W1,108,3,3,4,4,"Subject: Request for feedback on term paper draft
+
+Hi Professor Alvarez,
+
+I hope you're doing well. I've finished a full draft of my term paper on [topic] and would really appreciate any feedback you could offer before the deadline on [date]. I've attached the draft to this email.
+
+I'm especially interested in whether my main argument comes across clearly and whether the structure of the paper makes sense. If you have time to look it over, even brief comments would be very helpful. I'm also happy to stop by office hours to talk it through if that's easier.
+
+Thank you so much for your time.
+
+Best,
+Sam Taylor"
+n050,n050_e2,W2,76,3,3,3,3,"Subject: Request to reschedule Thursday 2pm meeting
+
+Hi John,
+
+I'm sorry to do this, but a conflict has come up and I won't be able to make our meeting on Thursday at 2pm. Would it be possible to move it? I'm free Thursday morning, or anytime on Friday if that works better for you. I'm also happy to go with another time that suits your schedule.
+
+Thanks for understanding, and sorry for the inconvenience.
+
+Best,
+Sam"
+n050,n050_e3,W3,82,3,3,5,5,"Subject: Saturday dinner
+
+Hi Kevin,
+
+Thanks so much for inviting me to your birthday dinner on Saturday. Unfortunately, I won't be able to make it. I'm really sorry, as I would have loved to be there to celebrate with you.
+
+I'd love to make it up to you. Let me take you out for lunch or drinks sometime next week. Just let me know what works for you. Have an amazing birthday, and I hope the dinner is great!
+
+Talk soon,
+Sam"

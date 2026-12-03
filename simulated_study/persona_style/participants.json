@@ -1,0 +1,502 @@
+[
+ {
+  "id": "s001",
+  "form": "original",
+  "persona": "ec5fcceafd694430aaeb1c353d2440dd",
+  "style": {
+   "length": 2,
+   "formality": 4,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s002",
+  "form": "swapped",
+  "persona": "a26f5be7a6db4052947626ed1ed47b60",
+  "style": {
+   "length": 4,
+   "formality": 2,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s003",
+  "form": "original",
+  "persona": "e29e011462304595876bf6a6af867881",
+  "style": {
+   "length": 4,
+   "formality": 1,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s004",
+  "form": "swapped",
+  "persona": "b98667cd70c44270a66c77c0009cc985",
+  "style": {
+   "length": 4,
+   "formality": 2,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s005",
+  "form": "original",
+  "persona": "25e916fa10874d6f83663c4af24857f4",
+  "style": {
+   "length": 3,
+   "formality": 0,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s006",
+  "form": "swapped",
+  "persona": "9314866f899743a382f760c93528ed2c",
+  "style": {
+   "length": 0,
+   "formality": 1,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s007",
+  "form": "original",
+  "persona": "98dea554d77a4d2995cf0d6113be11c9",
+  "style": {
+   "length": 0,
+   "formality": 2,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s008",
+  "form": "swapped",
+  "persona": "bf9864c059cc4836b19d0a19e91eb218",
+  "style": {
+   "length": 0,
+   "formality": 3,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s009",
+  "form": "original",
+  "persona": "85e98384c44c41149c7e8c1f3476fa31",
+  "style": {
+   "length": 4,
+   "formality": 2,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s010",
+  "form": "swapped",
+  "persona": "6b3022a6d94440828bd0d6d9b0b4043b",
+  "style": {
+   "length": 2,
+   "formality": 4,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s011",
+  "form": "original",
+  "persona": "8d2812f8d4994ab9881f4d890051202b",
+  "style": {
+   "length": 2,
+   "formality": 4,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s012",
+  "form": "swapped",
+  "persona": "6605799921fa45f8ba2c7613409eb13b",
+  "style": {
+   "length": 1,
+   "formality": 1,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s013",
+  "form": "original",
+  "persona": "7a950391dda94ae2ae97213479f2e342",
+  "style": {
+   "length": 2,
+   "formality": 2,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s014",
+  "form": "swapped",
+  "persona": "02f29f8e4221481fb723c40a8be74a42",
+  "style": {
+   "length": 4,
+   "formality": 3,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s015",
+  "form": "original",
+  "persona": "d7acefea89094800acf81902c5a28cc2",
+  "style": {
+   "length": 1,
+   "formality": 1,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s016",
+  "form": "swapped",
+  "persona": "d8ab15b8a49d420788237485a799c9b1",
+  "style": {
+   "length": 1,
+   "formality": 4,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s017",
+  "form": "original",
+  "persona": "ca478f18e3bc41e3acf6690fa2e07759",
+  "style": {
+   "length": 2,
+   "formality": 4,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s018",
+  "form": "swapped",
+  "persona": "f8bf552821124869bfbfa108456bbc4a",
+  "style": {
+   "length": 1,
+   "formality": 4,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s019",
+  "form": "original",
+  "persona": "37d5c1b0597340db9bd4f3d836e97ac2",
+  "style": {
+   "length": 1,
+   "formality": 2,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s020",
+  "form": "swapped",
+  "persona": "e466699fddd8469bbac8b86fc5fcd7b3",
+  "style": {
+   "length": 3,
+   "formality": 4,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s021",
+  "form": "original",
+  "persona": "da5e199643af4d3ab3e88d45a9cd67ce",
+  "style": {
+   "length": 1,
+   "formality": 3,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s022",
+  "form": "swapped",
+  "persona": "7beab1a0920848769af3025359c2a350",
+  "style": {
+   "length": 3,
+   "formality": 1,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s023",
+  "form": "original",
+  "persona": "4f74690cb4e848dfb1238d300f86adac",
+  "style": {
+   "length": 1,
+   "formality": 0,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s024",
+  "form": "swapped",
+  "persona": "3f8073a7624045af84f4cd1e800c9c19",
+  "style": {
+   "length": 3,
+   "formality": 2,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s025",
+  "form": "original",
+  "persona": "fa6697593426455fa2a63558356944c0",
+  "style": {
+   "length": 4,
+   "formality": 3,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s026",
+  "form": "swapped",
+  "persona": "0696aa7a89bf40a09a892f82db38dd44",
+  "style": {
+   "length": 2,
+   "formality": 3,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s027",
+  "form": "original",
+  "persona": "487bef7b5769451baf6dda56fff9098b",
+  "style": {
+   "length": 1,
+   "formality": 2,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s028",
+  "form": "swapped",
+  "persona": "2fbb3c40fd064ec9afc5b4d4b1b8fe5c",
+  "style": {
+   "length": 0,
+   "formality": 0,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s029",
+  "form": "original",
+  "persona": "b1989c38b0464edf8532fdc87205f579",
+  "style": {
+   "length": 3,
+   "formality": 0,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s030",
+  "form": "swapped",
+  "persona": "a9acce75b6f8421daa600b0e2da798be",
+  "style": {
+   "length": 2,
+   "formality": 0,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s031",
+  "form": "original",
+  "persona": "5dc9c7cd5a58494b9b23b1433d4b4b66",
+  "style": {
+   "length": 1,
+   "formality": 0,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s032",
+  "form": "swapped",
+  "persona": "ed4caccc4b1d4098a5946d6e06784826",
+  "style": {
+   "length": 3,
+   "formality": 4,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s033",
+  "form": "original",
+  "persona": "cb6f09cdd34f4975bf197d6317c5bb8f",
+  "style": {
+   "length": 4,
+   "formality": 4,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s034",
+  "form": "swapped",
+  "persona": "ecdfce3ab3784bffb8217ecb57f3c382",
+  "style": {
+   "length": 3,
+   "formality": 4,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s035",
+  "form": "original",
+  "persona": "6f06ef8f3b1e4d518da3e83ff08d8635",
+  "style": {
+   "length": 1,
+   "formality": 2,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s036",
+  "form": "swapped",
+  "persona": "9128e9035ef84bbda4851fa9f5209fb9",
+  "style": {
+   "length": 4,
+   "formality": 0,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s037",
+  "form": "original",
+  "persona": "d29b24a5cd1946f1abf9ff6df36b2965",
+  "style": {
+   "length": 1,
+   "formality": 2,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s038",
+  "form": "swapped",
+  "persona": "d2074e34977540588938a4602e1484bd",
+  "style": {
+   "length": 1,
+   "formality": 0,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s039",
+  "form": "original",
+  "persona": "cbf6a4c2199946c1bb1ccf8f808cf7b6",
+  "style": {
+   "length": 0,
+   "formality": 4,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s040",
+  "form": "swapped",
+  "persona": "f9d66cf9fbb547de8cd126724dd659d9",
+  "style": {
+   "length": 0,
+   "formality": 2,
+   "warmth": 3
+  }
+ },
+ {
+  "id": "s041",
+  "form": "original",
+  "persona": "7bd5cc0e927a40a8a60d0a63c28cc4da",
+  "style": {
+   "length": 2,
+   "formality": 1,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s042",
+  "form": "swapped",
+  "persona": "37923dc507fd4c018801cc17d15675c8",
+  "style": {
+   "length": 3,
+   "formality": 1,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s043",
+  "form": "original",
+  "persona": "0d616c7eef8d4613bbf92e39f1fe9208",
+  "style": {
+   "length": 1,
+   "formality": 0,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s044",
+  "form": "swapped",
+  "persona": "c9069e95b4ea4ba5982eca2c9183acf6",
+  "style": {
+   "length": 4,
+   "formality": 3,
+   "warmth": 0
+  }
+ },
+ {
+  "id": "s045",
+  "form": "original",
+  "persona": "28b7ed31c0e34a72a0932ae3d016abd7",
+  "style": {
+   "length": 0,
+   "formality": 3,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s046",
+  "form": "swapped",
+  "persona": "4e924f1677944df7aa63e89396257743",
+  "style": {
+   "length": 0,
+   "formality": 4,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s047",
+  "form": "original",
+  "persona": "76c0aed776cf4d96ac89744ad74161db",
+  "style": {
+   "length": 2,
+   "formality": 1,
+   "warmth": 2
+  }
+ },
+ {
+  "id": "s048",
+  "form": "swapped",
+  "persona": "813eace63a9a4f4481e05e7f13646120",
+  "style": {
+   "length": 4,
+   "formality": 2,
+   "warmth": 1
+  }
+ },
+ {
+  "id": "s049",
+  "form": "original",
+  "persona": "369c19cb737641d3a24be6cd0bd2d208",
+  "style": {
+   "length": 3,
+   "formality": 4,
+   "warmth": 4
+  }
+ },
+ {
+  "id": "s050",
+  "form": "swapped",
+  "persona": "7a3c0e325ac347c8a355f7e12e5c9eb1",
+  "style": {
+   "length": 4,
+   "formality": 0,
+   "warmth": 1
+  }
+ }
+]
