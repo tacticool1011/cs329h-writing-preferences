@@ -1,0 +1,13 @@
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{In sample} & \multicolumn{2}{c}{Left-out pair} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model fitted to each person's 32 answers & Log loss & Acc. (\%) & Log loss & Acc. (\%) \\
+\midrule
+Ideal point, free $\beta$ (4 coefficients) & 0.539 (0.023) & 70.8 (2.3) & 0.677 (0.027) & 63.6 (3.0) \\
+Flexible quadratic (6 coefficients) & 0.511 (0.023) & 74.1 (2.0) & 0.744 (0.030) & 60.5 (2.6) \\
+\midrule
+Chance & 0.693 & 50.0 & 0.693 & 50.0 \\
+Repeat agreement (80 answers) &  &  &  & 75.0 [65, 85] \\
+\bottomrule
+\end{tabular}

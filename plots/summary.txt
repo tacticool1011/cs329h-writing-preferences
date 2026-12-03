@@ -1,0 +1,17 @@
+participants better with the writing prior after feedback: 13 of 20
+participants better with the writing prior before feedback: 2 of 20
+writing center mean (length, formality, warmth): -1.94, -0.45, +0.03
+ideal point from 12 choices, mean: +0.25, +0.47, +1.11
+correlation of writing center with that ideal point: +0.08, +0.03, +0.38
+selected tau per participant: [2.0]
+quadrature check, largest change at the finer order: 3.4e-05
+language model, form version agreement: {'with_emails': 0.8953125, 'no_emails': 0.78125}
+language model ratings against the human mean, correlation (formality, warmth): 0.80, 0.81
+language model ratings, quadrature check: 9.8e-05
+language model ratings, relative prior after / before: +0.017 [-0.0033226851964077565, 0.06958493883510883] / +0.050 [0.019189209228218616, 0.12143228614495198]
+study_data: reliability of the three-email mean: log_words 0.74, formality 0.81, warmth 0.67
+study_data: writing-only accuracy on 32 pairs: mean_of_three 45.6, matched_email 46.6, mismatched_emails 45.8, gap_removed_mean_of_three 57.3, gap_removed_matched_email 56.1, gap_removed_mismatched_emails 56.4, no_information 59.7
+study_data: matched_email_minus_mean_of_three +1.0 [-1.4, +3.5]; matched_email_minus_mismatched_emails +0.9 [-1.6, +3.4]; gap_removed_matched_email_minus_gap_removed_mismatched_emails -0.3 [-3.4, +2.8]; gap_removed_matched_email_minus_no_information -3.6 [-8.3, +1.1]
+study_data_llm_rater: reliability of the three-email mean: log_words 0.74, formality 0.65, warmth 0.33
+study_data_llm_rater: writing-only accuracy on 32 pairs: mean_of_three 47.5, matched_email 47.6, mismatched_emails 46.6, gap_removed_mean_of_three 55.6, gap_removed_matched_email 54.8, gap_removed_mismatched_emails 57.3, no_information 57.5
+study_data_llm_rater: matched_email_minus_mean_of_three +0.1 [-1.7, +1.8]; matched_email_minus_mismatched_emails +0.9 [-2.0, +3.8]; gap_removed_matched_email_minus_gap_removed_mismatched_emails -2.5 [-5.9, +0.9]; gap_removed_matched_email_minus_no_information -2.7 [-5.9, +0.6]

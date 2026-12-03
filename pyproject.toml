@@ -7,7 +7,7 @@ name = "writing-preferences"
 version = "0.1.0"
 description = "Bayesian ideal point model and study design simulations for CS329H"
 requires-python = ">=3.9"
-dependencies = ["numpy>=1.24", "scipy>=1.10", "tqdm>=4.60"]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "tqdm>=4.60", "matplotlib>=3.7"]
 
 [project.scripts]
 writing-simulate = "writing_preferences.simulation:main"

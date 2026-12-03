@@ -1,0 +1,1 @@
+Ratings in this folder are from claude-opus-5-5 (two passes), not the human raters.

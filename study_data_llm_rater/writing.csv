@@ -1,0 +1,310 @@
+participant,email_id,scenario,word_count,formality_r1,formality_r2,warmth_r1,warmth_r2,text
+p01,p01_e1,W1,85,3,3,4,4,"Hi Professor Zheng,
+I’m Elvin Li (PID A12345678) and I’m a student in your AS101 Intro to Applied Statistics class this semester. I was having some difficulty writing the “Impact” and “Conclusion” sections and I was wondering if I could get some feedback on my paper before it’s due. I’d really appreciate it if you could take a look at the draft as a whole as well to make sure that I’m on the right track with the overall structure. Thank you so much!
+
+Elvin"
+p01,p01_e2,W2,87,3,3,4,4,"Hi John,
+I hope you are doing well! I saw you scheduled a meeting to review our KPIs for this Thursday at 2PM, but I don’t think I’ll be able to make it as I need to take my son Kevin to the dentist to get his cavities removed. I would be available for the same time Friday or later in the afternoon on Thursday. Please let me know what works for you; I’m available to meet remotely as well if that suits you better.
+Thanks,
+Elvin"
+p01,p01_e3,W3,18,2,2,3,3,"Hey Kev,
+Happy Birthday! Thanks for the invite, but I don’t think I’ll be able to attend. 
+Elvin"
+p02,p02_e1,W1,44,3,3,4,4,"Hi professor,
+
+Hope you're doing well! I finished a rough draft for our term paper and wanted to run it by you for feedback before the upcoming deadline. I'd appreciate any thoughts or concerns you have on it. Thanks for your time!
+
+Best,
+Kevin"
+p02,p02_e2,W2,32,3,3,2,2,"Hi John,
+
+A personal conflict came up during our scheduled sync on Thursday. I moved it to next week, but please feel free to reschedule to whatever time is convenient.
+
+Best,
+Kevin"
+p02,p02_e3,W3,26,3,2,3,3,"Hey Kevin,
+
+Sorry, something came up and I won't be able to make it to Saturday's dinner. I hope you have a good time!
+
+Best,
+Kevin"
+p03,p03_e1,W1,51,4,4,3,3,"Dear Professor,
+
+I hope this email finds you well. I just finished a draft of my term paper, and wanted to get your feedback on it before the deadline passes. I was wondering if you were willing to give it a quick read if you have time.
+
+Warm regards,
+Jimmy Ying"
+p03,p03_e2,W2,34,4,4,3,3,"Dear John,
+
+A conflict came up for me during our scheduled 1:1 on Thursday at 2PM, would you be willing to move it to another time? I apologize for the inconvenience.
+
+Warm regards,
+Jimmy"
+p03,p03_e3,W3,17,3,3,2,2,"Hi Kevin,
+
+Unfortunately, I can't make it to your birthday dinner on Saturday. Sorry!
+
+Warm regards,
+Jimmy"
+p04,p04_e1,W1,37,3,3,3,3,"Hi Professor, 
+Hope you are doing well. I just finished my first draft of the term paper and I was wondering if you could provide some feedback on it before the deadline, thank you!
+
+Best, 
+Tiffany Zhang"
+p04,p04_e2,W2,28,3,3,3,3,"Hi John, 
+Hope you are doing well. Unfortunately, I have a conflict with our meeting scheduled for this Thursday at 2PM, could we reschedule it? 
+
+Best, 
+Tiffany Zhang"
+p04,p04_e3,W3,33,3,3,3,3,"Hi Kevin, 
+Hope you are doing well. Just wanted to let you know I won't be able to make it to your birthday dinner this Saturday, thanks for inviting me!
+
+Best, 
+Tiffany Zhang"
+p05,p05_e1,W1,18,3,3,2,2,"Hi Professor,
+
+I have completed my term paper. Can you please provide some feedback. Thank you.
+
+Best,
+Linda"
+p05,p05_e2,W2,28,3,3,2,3,"Hi John,
+
+A conflict came up and I won’t be able to attend the meeting on Thursday at 2pm. Would you be available to reschedule? Thanks.
+
+Best,
+Linda"
+p05,p05_e3,W3,15,2,2,3,2,Sorry Kevin I won’t be able to make it to your birthday dinner on Saturday :(
+p06,p06_e1,W1,27,3,3,3,3,"Hi Professor,
+
+I finished the draft of my term paper, would you be able to provide me with some feedback before the deadline?
+
+Thank you!
+
+Best,
+Riddhi"
+p06,p06_e2,W2,32,3,3,3,3,"Hi John,
+
+Unfortunately a conflict rose during our meeting time on Tuesday at 2pm, would it be possible to reschedule to a later time? Happy to work around your schedule! 
+
+Best,
+Riddhi"
+p06,p06_e3,W3,19,3,3,2,2,"Hi Kevin,
+
+I won’t be able to make it to your birthday dinner on Saturday. Have fun!
+
+Best,
+Riddhi"
+p07,p07_e1,W1,48,4,4,3,3,"Dear professor,
+
+Hello, I hope this email finds you well. I am in your CSE 101 class and was hoping to get your feedback on this draft of my term paper if possible. In particular was curious your thoughts on the premise in XYZ…
+
+Thank you,
+Harry W"
+p07,p07_e2,W2,31,3,3,2,2,"Hi John,
+
+I’m writing to let you know that we may have to move our meeting this Thursday due to a conflict. Would you have any availability on Friday?
+
+Regards, 
+Harry"
+p07,p07_e3,W3,41,3,3,4,4,"Hi Kevin,
+
+Thank you so much for the invite, and happy birthday! Unfortunately I will be out of town on Saturday and will have to miss it. We can get together some other time next week if you’re free!
+
+Kindly, 
+Harry"
+p08,p08_e1,W1,24,2,2,1,2,"Hey Professor,
+
+Just finished this paper draft and was wondering if you could review it and give me feedback? Here it is attached: <link>"
+p08,p08_e2,W2,30,2,2,3,3,"Hey John, was wondering if we could push back our meeting for Thursday at 2? I have a scheduling conflict and apologize for any inconvenience, would some time Friday work?"
+p08,p08_e3,W3,12,2,2,3,3,"Hey Kevin, sorry I can’t go— wishing you a happy birthday though!"
+p09,p09_e1,W1,51,3,3,3,3,"Hi Prof. [name],
+
+Hope you are doing well! I have finished a draft of the term paper and was wondering if I could get your feedback on it before the deadline on [date]. When you get the chance, do you mind taking a quick look? 
+
+Thanks a lot!
+
+Best,
+[my name]"
+p09,p09_e2,W2,22,3,3,2,2,"Hi John,
+
+A conflict came up for our meeting originally scheduled for Thursday 2pm. Any chance we move it? 
+
+Best,
+[my name]"
+p09,p09_e3,W3,22,2,2,3,3,Sorry man but can't make it to the birthday dinner Saturday. Hope you have the best day and I'll see you later.
+p10,p10_e1,W1,66,4,3,4,4,"Dear Professor X, I hope you're doing well! I'm Y and I'm a first year master's student studying computer science currently taking your class. I just finished my initial draft of my final paper and was wondering if you could look over it and give me feedback on it. Please let me know if you have time but no worries if you don't. Thanks! Best, Y."
+p10,p10_e2,W2,53,3,3,3,3,"Hi John, sorry for the last minute email, but a conflict came up for our meeting this Thursday at 2pm and I'll need to reschedule our meeting. Are you free at all to meet on Friday or Monday next week? If not, please let me know when you are free. Thanks! Best, Y."
+p10,p10_e3,W3,28,3,3,3,3,"Hi Kevin, thanks for inviting me to your birthday dinner but unfortunately I won't be able to come. I hope you have a great time though! Best, Y."
+p11,p11_e1,W1,34,2,2,3,3,"Hey John,
+
+I hope you are doing well!
+
+I just finished my draft for the paper on Andrew Zheng. I was wondering if you had time to look it over for me? 
+
+Thanks!
+Ivan"
+p11,p11_e2,W2,35,3,3,3,3,"Hi John,
+
+I hope you are doing well!
+
+Unfortunately, I just had a conflict come up with our meeting on Thursday at 2 pm. I was wondering if you had any other availability? 
+
+Thanks,
+Ivan"
+p11,p11_e3,W3,28,3,3,3,3,"Hi Kevin,
+
+Thanks so much for the invite! Unfortunately I have other plans so I won't be able to make it. Have lots of fun though!
+
+Best,
+Ivan"
+p12,p12_e1,W1,39,4,4,3,3,"Dear Professor Adam,
+
+My group and I completed our term paper on computer algorithms. We wanted to see if you could review the paper and provide feedback on some of our points. Thanks for you time.
+
+Sincerely,
+
+Group 5"
+p12,p12_e2,W2,32,3,3,2,2,"Hi John,
+
+I had a conflict come up for our 2 PM meeting on Thursday and need to move it. Is it alright 
+if I reschedule it to Friday?
+
+Best,
+
+Noah Sharma"
+p12,p12_e3,W3,28,4,4,3,3,"Hi Kevin,
+
+Thanks for inviting me to your birthday dinner on Saturday. I unfortunately cannot go but wanted to wish you happy Birthday nonetheless.
+
+Best Wishes,
+
+Anthony Li"
+p13,p13_e1,W1,35,2,2,2,2,"Hey senor professor, I've completed this final draft of my term paper, and wanted to see if you could put eyes on this. Would it be possible to get some feedback on this?
+
+Sincerely,
+Vishnu"
+p13,p13_e2,W2,13,2,2,2,2,"Yo. Can't make it. Can we move the meeting on Thursday. Thanks,
+Vishnu"
+p13,p13_e3,W3,10,2,2,1,2,"Can't go got to feed cat, it's hungry. Sorry.
+
+Vishnu"
+p14,p14_e1,W1,27,4,4,3,3,"Hello Professor X,
+I have completed a draft for my paper, and I would like to receive your feedback on it. Thank you in advance!
+Best,
+Me"
+p14,p14_e2,W2,19,2,2,2,2,"Hi John,
+Something came up on my end for our 1:1 on Thursday, do you mind if we rechedule?"
+p14,p14_e3,W3,18,1,2,3,3,"Yo Kevin,
+Sorry I have to fade your birthday dinner. I sent you my gift though. happy bday"
+p15,p15_e1,W1,37,3,3,3,3,"Hello Professor,
+
+I just finished a draft of the term paper we have for class. If it’s no trouble, could I get your feedback and thoughts on what I have so far. Thanks in advance!
+
+Best,
+Eric"
+p15,p15_e2,W2,44,3,2,3,3,"Hey John,
+
+Sorry for the late notice, but I won’t be able to make our Thursday 2pm meeting, a conflict came up last minute and I couldn’t do anything about it. Could we move it to Friday or next week? Apologies again.
+
+Thanks,
+Eric"
+p15,p15_e3,W3,34,2,2,4,4,"Hey Kevin,
+
+Thanks for the invite to dinner on Saturday. Would love to be there but unfortunately I have other obligations I can’t avoid. Have a great night and happy birthday my friend.
+
+-Eric"
+p16,p16_e1,W1,55,3,3,3,3,"Hi Professor,
+
+My name is X and I am currently in your COURSE course. I’ve been working hard at this paper and was wondering if you might be able to provide me with any feedback before the submission deadline? I can come by during OH or accomodate any time that you may need!
+
+Best,
+X"
+p16,p16_e2,W2,46,3,3,4,4,"Hi John,
+
+Sorry for this, but I’m unable to make our scheduled 2pm meeting this upcoming Thursday as I have a scheduling conflict doing X. Would it be possible to move it to another time this week!
+
+Apologies again and thanks for the understanding!
+
+Best
+X"
+p16,p16_e3,W3,39,2,2,4,4,"Hey Kev,
+
+I’d love to come, but I’m unable to make it that day because I have to do X, sorry about that. Maybe we can grab another meal on me some other time?
+
+Happy birthday though!
+
+Best
+X"
+p17,p17_e1,W1,49,4,5,3,4,"Dear Professor Kurysaki
+
+I hope all is well, I recently completed a draft of my term paper and was hoping that you would be able to review and provide some feedback.
+
+The draft is attached to the email, thank you for your time and assistance! 
+
+Best regards,
+Vincent Vu"
+p17,p17_e2,W2,47,3,3,3,3,"Hey John,
+
+Wanted to reach out because of a conflict in scheduling. I will not be able to attend our meeting for Thursday at 2pm. 
+
+Would it be possibly to schedule the meeting for another day?
+
+Sorry again and thank you for understanding!
+
+Best Regards
+VIncent VU"
+p17,p17_e3,W3,35,2,2,4,4,"Yo Kevin,
+
+I am so sorry, but I can't go to your birthday dinner this Saturday...
+
+I hope you have an amazing birthday, and we for sure have to do something when we're both free!"
+p18,p18_e1,W1,30,3,3,3,3,"Hi Professor ___,
+
+I have finished a draft for our term paper and was wondering if I could get feedback on it before our upcoming deadline. Any feedback is greatly appreciated!"
+p18,p18_e2,W2,40,3,3,2,2,"Hi John,
+
+I was wondering if I could move our meeting scheduled for Thursday at 2pm since a conflict came up last minute. I have provided my availability. If not, let me know and I can move my schedule around"
+p18,p18_e3,W3,24,3,3,4,3,"Hi Kevin,
+
+Thanks for the invite this Saturday! Unfortunately I cannot make it, but happy birthday!
+Let's do something when I have more time."
+p19,p19_e1,W1,49,4,4,2,2,"Dear Professor,
+
+I have just finished a draft of my term paper on x topic. I wanted to know if I could get some feedback / your thoughts before the final deadline. I've shared my doc with you here. Please let me know if you have any suggestions!
+
+Best,
+Flora"
+p19,p19_e2,W2,56,3,3,3,3,"Hi John,
+
+Hope you are doing well!
+
+I had a last minute conflict come up during our scheduled chat at 2 pm on Thursday.  I was wondering if it'd be okay if we moved the chat to 3 pm instead. If that doesn't work, please let me know if another time would work better!
+
+Best,
+Flora"
+p19,p19_e3,W3,46,3,2,5,5,"Hi Kevin!
+
+Happy early birthday!!  I'm so sorry, but I have a [event] on Saturday during your birthday dinner, so I won't be able to come.  I will drop off my present sometime Friday.  Hope you eat lots of delicious food and enjoy 23!!
+
+Best,
+Flora"
+p20,p20_e1,W1,52,4,4,3,3,"Hi Professor [name],
+
+I'm Kaelan Nguyen from your [class name] class section [section #]. I hope this email finds you well. I am writing to ask whether you could give me your feedback on my draft for the [paper] paper. I'm hoping to make some final improvements before the deadline.
+
+Best,
+Kaelan Nguyen"
+p20,p20_e2,W2,35,4,4,3,3,"Hi John,
+
+I hope this email finds you well. I regret to inform you that a scheduling conflict has come up for our Thursday 2pm meeting. Would it be possible to reschedule?
+
+Best,
+Kaelan Nguyen"
+p20,p20_e3,W3,44,3,3,4,4,"Hi Kevin,
+
+Thank you for your invitation! I hope you've been well.
+
+Unfortunately I won't be able to attend your birthday dinner. Sadly [reason I can't go]. Maybe next year! I hope you have a great time celebrating. Happy birthday Kevin!
+
+Best,
+Kaelan Nguyen"
