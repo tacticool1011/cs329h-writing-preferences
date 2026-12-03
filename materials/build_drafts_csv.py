@@ -28,25 +28,26 @@ def word_count(text):
 
 
 def parse(path):
-    rows, scenario, phase, current, lines = [], None, None, None, []
+    rows, scenario, title, phase, current, lines = [], None, None, None, None, []
 
     def finish():
         if current:
-            rows.append({**current, "word_count": word_count("\n".join(lines))})
+            text = "\n".join(lines).strip()
+            rows.append({**current, "word_count": word_count(text), "text": text})
 
     for line in Path(path).read_text().splitlines():
-        situation = re.match(r"^## (\w+): .*\((learning|test)\)\s*$", line)
+        situation = re.match(r"^## (\w+): (.*) \((learning|test)\)\s*$", line)
         draft = re.match(r"^### Pair (\d+) ([AB])\s*$", line)
         if situation or draft or line.startswith("#"):
             finish()
             current, lines = None, []
         if situation:
-            scenario, phase = situation[1], PHASES[situation[2]]
+            scenario, title, phase = situation[1], situation[2], PHASES[situation[3]]
         elif draft:
             if scenario is None:
                 raise ValueError(f"Pair {draft[1]} {draft[2]} appears before any situation heading")
             current = {"pair_id": f"pair_{int(draft[1]):02d}", "side": draft[2],
-                       "scenario": scenario, "phase": phase}
+                       "scenario": scenario, "phase": phase, "title": title}
         elif current is not None:
             lines.append(line)
     finish()
@@ -75,7 +76,7 @@ def main():
     for row in rows:
         row.update(kept.get((row["pair_id"], row["side"]), {k: "" for k in RATINGS}))
     with open(args.output, "w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
 

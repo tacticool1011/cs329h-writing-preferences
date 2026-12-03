@@ -8,9 +8,9 @@ emails so that context does not differ systematically between groups.
 
 | ID | Context | Prompt |
 |---|---|---|
-| W1 | Student | You finished a draft of a term paper and want your professor's feedback on it before the deadline. Write the email. |
-| W2 | Workplace | A meeting with your manager is scheduled for Thursday at 2pm, but a conflict came up. Write an email asking to move it. |
-| W3 | Personal | A friend invited you to their birthday dinner on Saturday, but you cannot go. Write an email declining. |
+| W1 | Student | You finished a draft of a term paper and want the Professor's feedback on it before the deadline. Write the email. |
+| W2 | Workplace | A meeting with your manager, John, is scheduled for Thursday at 2pm, but a conflict came up. Write an email asking to move it. |
+| W3 | Personal | Your friend Kevin invited you to their birthday dinner on Saturday, but you cannot go. Write an email declining. |
 
 ## Learning situations (4 situations, 3 pairs each)
 

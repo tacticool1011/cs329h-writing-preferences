@@ -4,7 +4,7 @@ __pycache__/
 # Scratch simulation runs stay local; the final run that fixes the settings is committed.
 simulation_results/*
 !simulation_results/final*.json
-study_data/
+*:Zone.Identifier
 results/
 synthetic_data/
 synthetic_results/

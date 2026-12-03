@@ -165,9 +165,9 @@ freeze a preregistration.
 `chosen` is the draft's identity, not its screen position, so undo the left and
 right randomization when exporting. Features are log word count and the two
 raters' mean formality and warmth, standardized with the prepared drafts. The
-loader also reports rater agreement and unanswered questions. The survey export
-has to be reshaped into these tables; no converter for a specific survey tool
-is included.
+loader also reports rater agreement and unanswered questions.
+`materials/import_responses.py` builds these tables from the Google Forms
+export (see Real study data below).
 
 The loader checks the study design and stops with a `DesignError` when the
 tables differ from it:
@@ -250,12 +250,52 @@ a study that breaks the single ideal point assumption, or `--writing-offset
 participants, 1000 bootstrap resamples take roughly half an hour on one core,
 or several minutes with `--jobs 4`.
 
+## Real study data
+
+The study materials are in `materials/`: the situations and writing prompts
+(`situations.md`), the 64 drafts (`drafts.md`, built into `drafts.csv` by
+`build_drafts_csv.py`), the survey question order (`survey_order.csv`) and the
+script that built the Google Form (`google_forms_survey.gs`). The responses
+are in `study_data/`.
+
+1. Import the Google Forms exports. Version B of the form showed every pair
+   with Draft 1 and Draft 2 swapped, so its export is passed with `--swapped`:
+
+   ```sh
+   .venv/bin/python materials/import_responses.py \
+       "study_data/CS 329H Survey (Responses) - Form Responses 1.csv" \
+       --swapped "study_data/CS 329H Survey (version B, drafts swapped) (Responses) - Form Responses 1.csv"
+   ```
+
+   This writes `choices.csv`, `writing.csv` (the emails, to be rated) and a copy
+   of `materials/drafts.csv` into `study_data/`. Participants become p01 to p20
+   in submission order. Running it again keeps ratings already entered.
+
+2. Rate formality and warmth in the browser. Each rater runs
+
+   ```sh
+   .venv/bin/python materials/rate.py --rater 1   # Elvin; Andrew uses --rater 2
+   ```
+
+   and opens http://localhost:8329. The page shows the 64 drafts and 60 emails
+   one at a time in a random order of the rater's own, never shows the other
+   rater's scores, and saves every click into that rater's columns of
+   `materials/drafts.csv` and `study_data/writing.csv`. Keys `1` to `5` rate
+   formality then warmth, the arrow keys move, and any score can be changed by
+   clicking another number. Stop the server with Ctrl+C; ratings are already
+   saved. Do not save either CSV from a spreadsheet while the page is running.
+   Raters should not look at `materials/design.md`.
+
+3. Run step 1 again so `study_data/drafts.csv` has the ratings, then analyze:
+
+   ```sh
+   .venv/bin/python -m writing_preferences.analyze --data study_data --output results/report.json --jobs 4
+   ```
+
 ## Remaining work
 
-1. Prepare the study materials: the three writing prompts, the 32 draft pairs
-   and the survey with its question order.
-2. Reshape the survey export and ratings into the three tables.
-3. Run the simulation grid at adequate size and record tau and beta candidates,
+1. Second rater's scores (`_r2` columns).
+2. Run the simulation grid at adequate size and record tau and beta candidates,
    quadrature order, bootstrap count and seed before analyzing real responses.
 
 Keep the original learning and test split for the primary analysis, and do not
