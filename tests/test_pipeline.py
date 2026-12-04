@@ -1,13 +1,16 @@
+import contextlib
 import copy
 import csv
+import io
 from pathlib import Path
 import tempfile
 import unittest
+import warnings
 
 import numpy as np
 from numpy.testing import assert_allclose
 
-from writing_preferences import synthetic
+from writing_preferences import llm_rater, synthetic
 from writing_preferences.analyze import run
 from writing_preferences.data import DesignError, load
 from writing_preferences.diagnostics import fit, model_design, repeat_agreement, representation
@@ -188,6 +191,35 @@ class PipelineTests(unittest.TestCase):
         ds.repeats[0, 12:16] = ds.labels[0, 12:16]
         ds.repeats[1, 12:14] = 1 - ds.labels[1, 12:14]
         self.assertAlmostEqual(repeat_agreement(ds, resamples=50)["agreement"], 4 / 6)
+
+    def test_missing_table_is_named(self):
+        with tempfile.TemporaryDirectory() as empty:
+            with self.assertRaisesRegex(FileNotFoundError, "drafts.csv not found"):
+                load(empty)
+
+    def test_rater_comparison_from_saved_tables(self):
+        with tempfile.TemporaryDirectory() as copy_folder:
+            for name in ("drafts.csv", "writing.csv"):
+                (Path(copy_folder) / name).write_bytes((Path(self.folder.name) / name).read_bytes())
+            report = llm_rater.agreement(llm_rater.compare(Path(self.folder.name), Path(copy_folder)))
+            self.assertEqual(report["formality"]["texts"], 64 + 3 * 6)
+            assert_allclose(report["warmth"]["model_mean_vs_human_mean_pearson"], 1)
+            self.assertEqual(report["warmth"]["mean_absolute_difference"], 0)
+            rows = (Path(copy_folder) / "drafts.csv").read_text().splitlines()
+            (Path(copy_folder) / "drafts.csv").write_text("\n".join(rows[:1] + rows[2:] + rows[1:2]) + "\n")
+            with self.assertRaisesRegex(ValueError, "different texts"):
+                llm_rater.compare(Path(self.folder.name), Path(copy_folder))
+
+    def test_missing_report_names_the_command(self):
+        with warnings.catch_warnings():  # older matplotlib versions warn while importing
+            warnings.simplefilter("ignore")
+            from writing_preferences import plots
+        missing = Path(self.folder.name) / "no_report.json"
+        with self.assertRaisesRegex(SystemExit, "Create it with: make-it"):
+            plots.read_report(missing, "make-it")
+        with contextlib.redirect_stderr(io.StringIO()) as note:
+            self.assertIsNone(plots.read_report(missing, "make-it", optional=True))
+        self.assertIn("make-it", note.getvalue())
 
     def test_full_report_runs_and_is_labeled_synthetic(self):
         report = run(self.folder.name, order=5, check_order=7, resamples=3)

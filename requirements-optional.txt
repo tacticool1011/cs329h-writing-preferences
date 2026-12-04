@@ -1,0 +1,4 @@
+# Only for the steps that call a language model or embed text. The analysis, the
+# link tests, the tables and the figures run without these.
+claude-agent-sdk>=0.2       # llm_rater, llm_predictor, simulated_participants (Python 3.10+)
+sentence-transformers>=3.0  # exploratory/embed.py

@@ -1,0 +1,151 @@
+{
+ "note": "Exploratory. Added after the primary results were seen.",
+ "study_data": {
+  "prompt_means_on_draft_scale": {
+   "W1": {
+    "log_words": -1.5534452370615734,
+    "formality": -0.18088902021562053,
+    "warmth": -0.04798720511772551
+   },
+   "W2": {
+    "log_words": -1.837884564247896,
+    "formality": -0.22576071515282875,
+    "warmth": -0.15462543871267104
+   },
+   "W3": {
+    "log_words": -2.429454990028438,
+    "formality": -0.94370783414816,
+    "warmth": 0.2932551423861004
+   }
+  },
+  "reliability": {
+   "log_words": {
+    "single_email": 0.49143583214200104,
+    "three_email_mean": 0.7435213902047276
+   },
+   "formality": {
+    "single_email": 0.5815691158156912,
+    "three_email_mean": 0.8065630397236615
+   },
+   "warmth": {
+    "single_email": 0.40368963646228967,
+    "three_email_mean": 0.6700690483338336
+   }
+  },
+  "context_match": {
+   "accuracy": {
+    "mean_of_three": 0.45625,
+    "matched_email": 0.46640625,
+    "mismatched_emails": 0.4578125,
+    "gap_removed_mean_of_three": 0.5734375,
+    "gap_removed_matched_email": 0.5609375,
+    "gap_removed_mismatched_emails": 0.5640625,
+    "no_information": 0.596875
+   },
+   "differences": {
+    "matched_email_minus_mean_of_three": {
+     "mean": 0.01015625,
+     "interval": [
+      -0.0140625,
+      0.03515625
+     ]
+    },
+    "matched_email_minus_mismatched_emails": {
+     "mean": 0.00859375,
+     "interval": [
+      -0.01640625,
+      0.034375
+     ]
+    },
+    "gap_removed_matched_email_minus_gap_removed_mismatched_emails": {
+     "mean": -0.003125,
+     "interval": [
+      -0.034375,
+      0.028125
+     ]
+    },
+    "gap_removed_matched_email_minus_no_information": {
+     "mean": -0.0359375,
+     "interval": [
+      -0.0828125,
+      0.0109375
+     ]
+    }
+   }
+  }
+ },
+ "study_data_llm_rater": {
+  "prompt_means_on_draft_scale": {
+   "W1": {
+    "log_words": -1.5534452370615734,
+    "formality": -0.005853761613842568,
+    "warmth": -0.14446084854257232
+   },
+   "W2": {
+    "log_words": -1.837884564247896,
+    "formality": -0.2493702447496926,
+    "warmth": -0.2963029083245462
+   },
+   "W3": {
+    "log_words": -2.429454990028438,
+    "formality": -0.5490828393784313,
+    "warmth": 0.007381211239401492
+   }
+  },
+  "reliability": {
+   "log_words": {
+    "single_email": 0.49143583214200104,
+    "three_email_mean": 0.7435213902047276
+   },
+   "formality": {
+    "single_email": 0.37734806629834244,
+    "three_email_mean": 0.6451511335012593
+   },
+   "warmth": {
+    "single_email": 0.14023870417732304,
+    "three_email_mean": 0.3285619174434087
+   }
+  },
+  "context_match": {
+   "accuracy": {
+    "mean_of_three": 0.475,
+    "matched_email": 0.47578125,
+    "mismatched_emails": 0.46640625,
+    "gap_removed_mean_of_three": 0.55625,
+    "gap_removed_matched_email": 0.5484375,
+    "gap_removed_mismatched_emails": 0.5734375,
+    "no_information": 0.575
+   },
+   "differences": {
+    "matched_email_minus_mean_of_three": {
+     "mean": 0.00078125,
+     "interval": [
+      -0.0171875,
+      0.01796875
+     ]
+    },
+    "matched_email_minus_mismatched_emails": {
+     "mean": 0.009375,
+     "interval": [
+      -0.01953125,
+      0.0375
+     ]
+    },
+    "gap_removed_matched_email_minus_gap_removed_mismatched_emails": {
+     "mean": -0.025,
+     "interval": [
+      -0.059375,
+      0.009375
+     ]
+    },
+    "gap_removed_matched_email_minus_no_information": {
+     "mean": -0.0265625,
+     "interval": [
+      -0.059375,
+      0.00625
+     ]
+    }
+   }
+  }
+ }
+}

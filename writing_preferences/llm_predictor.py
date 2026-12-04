@@ -25,6 +25,7 @@ import asyncio
 import csv
 import json
 from datetime import datetime, timezone
+import importlib.util
 from pathlib import Path
 import re
 import sys
@@ -153,6 +154,14 @@ def parse_predictions(output, study):
     return found
 
 
+def require_sdk():
+    """Stop with instructions when model calls are needed and the SDK is not installed."""
+    if importlib.util.find_spec("claude_agent_sdk") is None:
+        sys.exit("Some model responses are not in the cache, and new calls need the Claude Agent "
+                 "SDK (Python 3.10+) and a local Claude Code login: "
+                 "pip install -r requirements-optional.txt")
+
+
 async def ask(prompt, study):
     from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
 
@@ -175,6 +184,7 @@ async def collect(study, cache, jobs, retries):
             if not (cache / f"{who}_{version}.json").exists()]
     if not todo:
         return
+    require_sdk()
     print(f"{len(todo)} model calls to make ({MODEL}, effort {EFFORT})", file=sys.stderr)
     gate = asyncio.Semaphore(jobs)
 

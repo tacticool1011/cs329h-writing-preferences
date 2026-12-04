@@ -9,10 +9,14 @@ and formality_r2/warmth_r2 the second, so the usual analysis runs unchanged:
     python -m writing_preferences.analyze --data study_data_llm_rater \
         --output results/report_llm_rater.json --order 21 --check-order 31 --jobs 8
 
-It also prints how the model's ratings compare with the human ones. Responses
-are cached under results/llm_rater_cache, and a complete cache needs neither
-the SDK nor a login. New calls go through the Claude Agent SDK and the local
-Claude Code login. Each text is rated in its own request.
+It also prints how the model's ratings compare with the human ones and saves
+that comparison to results/llm_rater_agreement.json. Responses are cached under
+results/llm_rater_cache, and a complete cache needs neither the SDK nor a
+login. New calls go through the Claude Agent SDK and the local Claude Code
+login. Each text is rated in its own request.
+
+With --from-tables no ratings are collected: the comparison is recomputed from
+the tables already saved in study_data_llm_rater.
 """
 
 import argparse
@@ -25,7 +29,7 @@ import sys
 
 import numpy as np
 
-from .llm_predictor import load_draft_text, load_situations, read_csv
+from .llm_predictor import load_draft_text, load_situations, read_csv, require_sdk
 
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
@@ -87,6 +91,7 @@ async def collect(items, cache, jobs, retries):
             if not (cache / f"{item['key']}_pass{number}.json").exists()]
     if not todo:
         return
+    require_sdk()
     print(f"{len(todo)} model calls to make ({MODEL}, effort {EFFORT})", file=sys.stderr)
     gate, done = asyncio.Semaphore(jobs), [0]
 
@@ -117,7 +122,6 @@ def write_tables(data, output, cache):
     """Copy the study tables with the model's two passes in the rating columns."""
     output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(data / "choices.csv", output / "choices.csv")
-    pairs = []  # (human mean, model mean) per text and feature
     for name, key_of in (("drafts.csv", lambda row: f"draft_{row['pair_id']}_{row['side']}"),
                          ("writing.csv", lambda row: f"email_{row['email_id']}")):
         with open(data / name, newline="", encoding="utf-8") as handle:
@@ -125,11 +129,8 @@ def write_tables(data, output, cache):
             fields, rows = reader.fieldnames, list(reader)
         for row in rows:
             for feature in ("formality", "warmth"):
-                human = [float(row[f"{feature}_r{k}"]) for k in PASSES]
-                model = [rating(cache, key_of(row), k)[feature] for k in PASSES]
-                for k, value in zip(PASSES, model):
-                    row[f"{feature}_r{k}"] = value
-                pairs.append((name, feature, np.mean(human), np.mean(model), human, model))
+                for k in PASSES:
+                    row[f"{feature}_r{k}"] = rating(cache, key_of(row), k)[feature]
         with open(output / name, "w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
@@ -137,6 +138,18 @@ def write_tables(data, output, cache):
     (output / "LLM_RATED.txt").write_text(
         f"Ratings in this folder are from {MODEL} (two passes), not the human raters.\n",
         encoding="utf-8")
+
+
+def compare(data, output):
+    """Human and model scores of every text and feature, read from the two sets of tables."""
+    pairs = []  # (table, feature, human mean, model mean, human scores, model scores)
+    for name, keys in (("drafts.csv", ("pair_id", "side")), ("writing.csv", ("email_id",))):
+        for human, model in zip(read_csv(data / name), read_csv(output / name)):
+            if any(human[key] != model[key] for key in keys):
+                raise ValueError(f"{name} in {data} and {output} list different texts")
+            for feature in ("formality", "warmth"):
+                scores = [[float(row[f"{feature}_r{k}"]) for k in PASSES] for row in (human, model)]
+                pairs.append((name, feature, np.mean(scores[0]), np.mean(scores[1]), *scores))
     return pairs
 
 
@@ -170,16 +183,20 @@ def main(argv=None):
     parser.add_argument("--agreement", type=Path, default=here / "results" / "llm_rater_agreement.json")
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--from-tables", action="store_true",
+                        help="make no calls; recompute the comparison from the tables in --output")
     args = parser.parse_args(argv)
 
-    items = load_items(args.data, args.materials)
-    asyncio.run(collect(items, args.cache, args.jobs, args.retries))
-    missing = [f"{item['key']}_pass{number}" for item in items for number in PASSES
-               if not (args.cache / f"{item['key']}_pass{number}.json").exists()]
-    if missing:
-        sys.exit(f"{len(missing)} ratings are missing; run again to retry: {missing[:5]}")
+    if not args.from_tables:
+        items = load_items(args.data, args.materials)
+        asyncio.run(collect(items, args.cache, args.jobs, args.retries))
+        missing = [f"{item['key']}_pass{number}" for item in items for number in PASSES
+                   if not (args.cache / f"{item['key']}_pass{number}.json").exists()]
+        if missing:
+            sys.exit(f"{len(missing)} ratings are missing; run again to retry: {missing[:5]}")
+        write_tables(args.data, args.output, args.cache)
     report = {"settings": {"model": MODEL, "effort": EFFORT, "passes": len(PASSES)},
-              **agreement(write_tables(args.data, args.output, args.cache))}
+              **agreement(compare(args.data, args.output))}
     args.agreement.parent.mkdir(parents=True, exist_ok=True)
     args.agreement.write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(json.dumps(report, indent=1))

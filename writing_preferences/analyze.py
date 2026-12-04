@@ -8,6 +8,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import sys
 import time
 
 import numpy as np
@@ -93,6 +94,10 @@ def main():
                         help="analyze tables that differ from the study design and list the differences")
     args = parser.parse_args()
     setup_logging()
+    try:  # check the tables first, so a problem in them is one line and not a traceback
+        load(args.data, strict=not args.allow_design_deviations)
+    except (FileNotFoundError, ValueError) as error:
+        sys.exit(f"Cannot analyze {args.data}: {error}")
     report = run(args.data, tuple(args.taus), tuple(args.betas), args.order, args.check_order,
                  args.bootstrap, args.seed, args.penalty, args.jobs,
                  strict=not args.allow_design_deviations)

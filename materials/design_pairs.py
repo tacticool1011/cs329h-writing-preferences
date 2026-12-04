@@ -21,7 +21,6 @@ The printed summary and tables are what materials/design.md contains.
 """
 
 import argparse
-from itertools import product
 
 import numpy as np
 

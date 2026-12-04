@@ -494,7 +494,10 @@ def main():
     parser.add_argument("--check", action="store_true", help="run the planted and null signal checks only")
     args = parser.parse_args()
 
-    study = Study(args.data, embeddings=args.embeddings)
+    try:
+        study = Study(args.data, embeddings=args.embeddings)
+    except (FileNotFoundError, ValueError) as error:
+        sys.exit(f"Cannot load {args.data}: {error}")
     if study.embedding is None:
         print("No embeddings file found, so test 4 is skipped.")
     if args.check:

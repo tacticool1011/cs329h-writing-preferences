@@ -2,15 +2,21 @@
 
     python -m writing_preferences.plots
 
-Reads results/report_order21.json and results/llm_writing_predictor.json and
-writes every figure (PDF) and table (LaTeX tabular) of the paper into plots/,
-plus plots/summary.txt with the numbers quoted in the text. Nothing is refitted
-here, so it runs in a few seconds.
+Reads the saved reports in results/ and writes the figures (PDF) and tables
+(LaTeX tabular) of the paper into plots/, plus plots/summary.txt with the
+numbers quoted in the text. Nothing is refitted here, so it runs in a few
+seconds. The tables on the direct link tests and the simulated participants
+come from exploratory/tables.py.
+
+The language model predictor's report (results/llm_writing_predictor.json)
+needs model calls to rebuild. When it is absent its figure and table are
+skipped with a note and everything else is still written.
 """
 
 import argparse
 import json
 from pathlib import Path
+import sys
 
 import matplotlib
 
@@ -255,6 +261,17 @@ def robustness_table(human, model):
     return tabular("lcc", ["", "Human ratings", "Model ratings"], rows)
 
 
+def read_report(path, command, optional=False):
+    """Load a saved report, or say which command makes it."""
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    message = f"{path} is missing. Create it with: {command}"
+    if not optional:
+        sys.exit(message)
+    print(f"Skipping what depends on it: {message}", file=sys.stderr)
+    return None
+
+
 def main(argv=None):
     here = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -267,24 +284,29 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, default=here / "plots")
     args = parser.parse_args(argv)
 
-    report = json.loads(args.report.read_text(encoding="utf-8"))
-    llm = json.loads(args.llm.read_text(encoding="utf-8"))
-    rated = json.loads(args.llm_rater.read_text(encoding="utf-8"))
-    rater = json.loads(args.rater_agreement.read_text(encoding="utf-8"))
-    checks = json.loads(args.checks.read_text(encoding="utf-8"))
+    analyze = "python -m writing_preferences.analyze --order 21 --check-order 31 --jobs 8 --data "
+    report = read_report(args.report, f"{analyze}study_data --output {args.report}")
+    rated = read_report(args.llm_rater, f"{analyze}study_data_llm_rater --output {args.llm_rater}")
+    rater = read_report(args.rater_agreement, "python -m writing_preferences.llm_rater --from-tables")
+    checks = read_report(args.checks, "python -m writing_preferences.writing_checks")
+    llm = read_report(args.llm, "python -m writing_preferences.llm_predictor (makes model calls)",
+                      optional=True)
     primary, diagnostics = report["primary"], report["diagnostics"]
     args.output.mkdir(parents=True, exist_ok=True)
     style()
 
     delta_figure(primary, args.output / "delta_per_participant.pdf")
     correlations, writing, chosen = writing_figure(primary, args.output / "writing_vs_ideal_point.pdf")
-    llm_figure(llm, args.output / "llm_accuracy.pdf")
     tables = {"table_conditions.tex": conditions_table(primary),
               "table_deltas.tex": deltas_table(primary),
               "table_oracle.tex": oracle_table(diagnostics),
-              "table_llm.tex": llm_table(llm, primary),
               "table_scenarios.tex": scenario_table(diagnostics),
               "table_robustness.tex": robustness_table(report, rated)}
+    figures = 2
+    if llm:
+        llm_figure(llm, args.output / "llm_accuracy.pdf")
+        tables["table_llm.tex"] = llm_table(llm, primary)
+        figures += 1
     for name, text in tables.items():
         (args.output / name).write_text(text, encoding="utf-8")
 
@@ -299,7 +321,10 @@ def main(argv=None):
         f"selected tau per participant: {sorted(set(row[0] for row in primary['per_participant']['tau_beta']))}",
         f"quadrature check, largest change at the finer order: "
         f"{report['quadrature_check']['largest_change_in_condition_log_loss']:.1e}",
-        f"language model, form version agreement: {llm['form_version_agreement']}",
+    ]
+    if llm:
+        summary.append(f"language model, form version agreement: {llm['form_version_agreement']}")
+    summary += [
         "language model ratings against the human mean, correlation (formality, warmth): "
         + ", ".join(f"{rater[f]['model_mean_vs_human_mean_pearson']:.2f}" for f in ("formality", "warmth")),
         f"language model ratings, quadrature check: "
@@ -321,7 +346,7 @@ def main(argv=None):
             for k, v in block["context_match"]["differences"].items()))
     (args.output / "summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
     print("\n".join(summary))
-    print(f"wrote {len(tables)} tables and 3 figures to {args.output}")
+    print(f"wrote {len(tables)} tables and {figures} figures to {args.output}")
 
 
 if __name__ == "__main__":

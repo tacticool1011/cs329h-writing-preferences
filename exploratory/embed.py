@@ -31,8 +31,17 @@ def main():
     parser.add_argument("--model", default="sentence-transformers/all-MiniLM-L6-v2")
     args = parser.parse_args()
 
-    from sentence_transformers import SentenceTransformer
-    model = SentenceTransformer(args.model)
+    try:
+        from sentence_transformers import SentenceTransformer
+    except ImportError:
+        sys.exit("This script needs the sentence-transformers package: "
+                 "pip install -r requirements-optional.txt")
+    try:
+        model = SentenceTransformer(args.model)
+    except OSError:
+        sys.exit(f"{args.model} is not in the local Hugging Face cache. Download it once by "
+                 "running this command with HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0 in front. "
+                 "That only fetches the model; the emails are still embedded on this machine.")
 
     drafts = parse(args.drafts)
     with open(args.writing, newline="") as handle:

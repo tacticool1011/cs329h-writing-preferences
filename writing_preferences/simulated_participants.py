@@ -25,12 +25,18 @@ Form versions alternate as in the real study. Emails are rated for formality
 and warmth by the language model rater (llm_rater), and the drafts keep that
 rater's scores (study_data_llm_rater/drafts.csv), so both use one scale.
 
-    python -m writing_preferences.simulated_participants --participants 100
-    python -m writing_preferences.analyze --data simulated_study/persona \
-        --output results/report_sim_persona.json --order 21 --check-order 31 --jobs 8
+The groups in simulated_study/ were made and analyzed with
 
-Every response is cached under --cache. New calls go through the Claude Agent
-SDK and the local Claude Code login.
+    python -m writing_preferences.simulated_participants --arms persona --participants 100
+    python -m writing_preferences.simulated_participants --arms no_persona persona_style \
+        --participants 50
+    python -m writing_preferences.analyze --data simulated_study/persona \
+        --output results/report_sim_persona.json --bootstrap 200 --jobs 8
+
+Every response is cached under --cache, and a run with a complete cache makes
+no calls. New calls go through the Claude Agent SDK and the local Claude Code
+login. Try it on a small scale first with --participants 2 and --output and
+--cache pointing at scratch folders, so the saved study is left alone.
 """
 
 import argparse
@@ -49,7 +55,7 @@ import urllib.request
 
 import numpy as np
 
-from .llm_predictor import load_draft_text, load_situations, read_csv
+from .llm_predictor import load_draft_text, load_situations, read_csv, require_sdk
 
 MODEL = "claude-sonnet-5-5"
 EFFORT = "medium"
@@ -356,6 +362,9 @@ def main(argv=None):
     personas = fetch_personas(args.participants, args.seed, args.personas) if needs_personas else []
     everyone = roster(args.participants, personas, args.seed)
     people = {arm: everyone[arm] for arm in args.arms}
+    if any(answer(args.cache, arm, person, task) is None for arm, members in people.items()
+           for person in members for task in ("write", "choose")):
+        require_sdk()
     asyncio.run(run_all(people, survey, args.cache, args.model, args.effort, args.jobs,
                         args.rating_jobs, args.retries))
 

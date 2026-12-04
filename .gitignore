@@ -5,7 +5,10 @@ __pycache__/
 simulation_results/*
 !simulation_results/final*.json
 *:Zone.Identifier
-results/
+# Saved reports and embeddings are committed; caches and logs in results/ stay local.
+results/*
+!results/*.json
+!results/*.npz
 synthetic_data/
 synthetic_results/
 *.zip

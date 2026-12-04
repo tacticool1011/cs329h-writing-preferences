@@ -59,6 +59,9 @@ class Dataset:
 
 
 def read_table(path, required):
+    if not Path(path).is_file():
+        raise FileNotFoundError(f"{path} not found. A study folder holds drafts.csv, writing.csv "
+                                "and choices.csv (see 'Study tables' in the README).")
     with open(path, newline="", encoding="utf-8-sig") as handle:
         rows = list(csv.DictReader(handle))
     if not rows:
