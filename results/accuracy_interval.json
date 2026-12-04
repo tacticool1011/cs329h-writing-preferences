@@ -1,0 +1,13 @@
+{
+ "note": "Exploratory. Samples only minus population, test accuracy.",
+ "settings": {
+  "quadrature_order": 21,
+  "bootstrap_resamples": 1000,
+  "seed": 329
+ },
+ "difference": -0.12249999999999994,
+ "interval": [
+  -0.19750000000000012,
+  -0.057499999999999996
+ ]
+}

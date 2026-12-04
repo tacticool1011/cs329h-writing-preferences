@@ -197,9 +197,10 @@ def oracle_table(diagnostics):
     return table.replace(r"\toprule", r"\toprule" + "\n" + top, 1)
 
 
-def llm_table(llm, primary):
+def llm_table(llm, primary, accuracy_interval):
     rows = []
-    for key, label in (("test_20_pairs", "20 test pairs"), ("all_32_pairs", "All 32 pairs")):
+    for key, label in (("test_20_pairs", "Language model, 20 test pairs"),
+                       ("all_32_pairs", "Language model, all 32 pairs")):
         block, diff = llm[key], llm[key]["difference"]
         low, high = diff["interval"]
         rows.append([label, f"{100 * block['accuracy_no_emails']['mean']:.1f}",
@@ -209,11 +210,15 @@ def llm_table(llm, primary):
                      f"{diff['participants_worse_with_emails']} / {diff['participants_better_with_emails']}"])
     rows.append(r"\midrule")
     conditions = primary["conditions"]
+    order = primary["per_participant"]["condition_order"]
+    accuracy = np.array(primary["per_participant"]["accuracy"])
+    change = accuracy[:, order.index("samples_only")] - accuracy[:, order.index("population")]
     rows.append(["Three features, 20 test pairs", f"{100 * conditions['population']['accuracy']:.1f}",
                  f"{100 * conditions['samples_only']['accuracy']:.1f}",
                  signed(100 * (conditions["samples_only"]["accuracy"] - conditions["population"]["accuracy"]), 1),
-                 "", ""])
-    header = ["Predictor and pairs scored", "No emails", "Emails", "Diff.", "95\\% interval",
+                 "[{}, {}]".format(*(signed(100 * v, 1) for v in accuracy_interval["interval"])),
+                 f"{int((change < 0).sum())} / {int((change > 0).sum())}"])
+    header = ["Predictor and pairs scored", "No samples", "Samples", "Diff.", "95\\% interval",
               "Worse / better"]
     return tabular("lccccc", header, rows)
 
@@ -305,7 +310,9 @@ def main(argv=None):
     figures = 2
     if llm:
         llm_figure(llm, args.output / "llm_accuracy.pdf")
-        tables["table_llm.tex"] = llm_table(llm, primary)
+        interval_path = args.report.parent / "accuracy_interval.json"
+        tables["table_llm.tex"] = llm_table(llm, primary, read_report(
+            interval_path, "python -m writing_preferences.accuracy_interval"))
         figures += 1
     for name, text in tables.items():
         (args.output / name).write_text(text, encoding="utf-8")
