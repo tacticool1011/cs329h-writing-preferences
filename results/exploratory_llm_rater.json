@@ -1,0 +1,506 @@
+{
+  "all": {
+    "1_match3": {
+      "statistic": 0.007969933388636496,
+      "p": 0.4208289585520724,
+      "features": {
+        "length": {
+          "r": -0.11832671461540101,
+          "p_uncorrected": 0.6684665766711665,
+          "p_corrected_within_test": 0.9717514124293786
+        },
+        "formality": {
+          "r": -0.0518179403678144,
+          "p_uncorrected": 0.5461726913654318,
+          "p_corrected_within_test": 0.9252537373131343
+        },
+        "warmth": {
+          "r": 0.1940544551491249,
+          "p_uncorrected": 0.18929053547322633,
+          "p_corrected_within_test": 0.44277786110694467
+        }
+      },
+      "dropped_for_no_variation": [],
+      "interval": [
+        -0.18719846131650025,
+        0.1748574400264521
+      ]
+    },
+    "2_cross3": {
+      "statistic": 0.3839207302300768,
+      "p": 0.39723013849307537,
+      "correlations_writing_rows_lean_columns": [
+        [
+          -0.11832671461540104,
+          -0.3839207302300768,
+          0.2971710185260593
+        ],
+        [
+          0.16022013200971258,
+          -0.0518179403678144,
+          0.18805427233530728
+        ],
+        [
+          -0.08778776748891873,
+          -0.37444535713651533,
+          0.1940544551491249
+        ]
+      ]
+    },
+    "3_style": {
+      "statistic": 0.04690885109859237,
+      "p": 0.20523973801309933,
+      "features": {
+        "log_words": {
+          "r": -0.11832671461540097,
+          "p_uncorrected": 0.6684665766711665,
+          "p_corrected_within_test": 1.0
+        },
+        "log_sentence_length": {
+          "r": -0.10646010727571191,
+          "p_uncorrected": 0.6784160791960402,
+          "p_corrected_within_test": 1.0
+        },
+        "word_length": {
+          "r": 0.23671720650274025,
+          "p_uncorrected": 0.08649567521623919,
+          "p_corrected_within_test": 0.9222038898055097
+        },
+        "contractions": {
+          "r": 0.09719456386597047,
+          "p_uncorrected": 0.21023948802559872,
+          "p_corrected_within_test": 0.9985000749962502
+        },
+        "exclamations": {
+          "r": 0.5161294730815195,
+          "p_uncorrected": 0.012349382530873457,
+          "p_corrected_within_test": 0.11474426278686066
+        },
+        "questions": {
+          "r": -0.16323527574601573,
+          "p_uncorrected": 0.775611219439028,
+          "p_corrected_within_test": 1.0
+        },
+        "first_person": {
+          "r": 0.2598743241591375,
+          "p_uncorrected": 0.17314134293285335,
+          "p_corrected_within_test": 0.88035598220089
+        },
+        "second_person": {
+          "r": 0.16642939182783323,
+          "p_uncorrected": 0.18044097795110245,
+          "p_corrected_within_test": 0.9850507474626269
+        },
+        "politeness": {
+          "r": -0.15422097407826607,
+          "p_uncorrected": 0.8213089345532724,
+          "p_corrected_within_test": 1.0
+        },
+        "greeting": {
+          "r": 0.015294480084885917,
+          "p_uncorrected": 0.4783260836958152,
+          "p_corrected_within_test": 0.999950002499875
+        },
+        "closing": {
+          "r": -0.26904957948590436,
+          "p_uncorrected": 0.7695115244237788,
+          "p_corrected_within_test": 1.0
+        },
+        "hedges": {
+          "r": -0.1162447324804657,
+          "p_uncorrected": 0.8273586320683965,
+          "p_corrected_within_test": 1.0
+        },
+        "intensifiers": {
+          "r": 0.1534147996309208,
+          "p_uncorrected": 0.248037598120094,
+          "p_corrected_within_test": 0.9902004899755013
+        },
+        "lowercase_starts": {
+          "r": -0.13736583106302402,
+          "p_uncorrected": 0.8917054147292636,
+          "p_corrected_within_test": 1.0
+        },
+        "well_wishes": {
+          "r": 0.3234817420706668,
+          "p_uncorrected": 0.08739563021848908,
+          "p_corrected_within_test": 0.7050647467626618
+        }
+      },
+      "dropped_for_no_variation": []
+    },
+    "5_context": {
+      "statistic": -0.014339326368161147,
+      "p": 0.5140242987850607,
+      "features": {
+        "student_length": 0.19361487748971568,
+        "student_formality": -0.247776614955509,
+        "student_warmth": -0.07668511126475161,
+        "workplace_length": -0.3990296453912821,
+        "workplace_formality": -0.08863349705532934,
+        "workplace_warmth": -0.14168069926061913,
+        "personal_length": -0.15529778896674595,
+        "personal_formality": 0.3736029754815003,
+        "personal_warmth": 0.4128315666095708
+      },
+      "dropped_for_no_variation": []
+    },
+    "4_embedding": {
+      "statistic": -0.055862284738247225,
+      "p": 0.3802809859507025,
+      "z_against_shuffles": 0.3155838845885895
+    },
+    "6_map_before": {
+      "statistic": 0.0114268981612766,
+      "p": 0.824960875195624,
+      "interval": [
+        -0.0041615638668474585,
+        0.03170979798922719
+      ],
+      "log_loss": {
+        "population": 0.639523956826258,
+        "learned_map": 0.6509508549875348
+      },
+      "participants_predicted_better": 9,
+      "ridge_strengths_chosen": [
+        1.0,
+        10.0,
+        30.0,
+        100.0,
+        1000.0
+      ]
+    },
+    "7_map_after": {
+      "statistic": 0.0021307686934244757,
+      "p": 0.8713306433467832,
+      "interval": [
+        -0.0006880894677213778,
+        0.005540869139374131
+      ],
+      "log_loss": {
+        "population": 0.6833273428635983,
+        "learned_map": 0.6854581115570227
+      },
+      "participants_predicted_better": 8,
+      "ridge_strengths_chosen": [
+        1.0,
+        10.0,
+        30.0,
+        100.0,
+        1000.0
+      ]
+    }
+  },
+  "learning": {
+    "1_match3": {
+      "statistic": 0.09744889319597655,
+      "p": 0.16844157792110395,
+      "features": {
+        "length": {
+          "r": -0.04974652185557315,
+          "p_uncorrected": 0.5264736763161841,
+          "p_corrected_within_test": 0.9392530373481326
+        },
+        "formality": {
+          "r": -0.04722906740286997,
+          "p_uncorrected": 0.560721963901805,
+          "p_corrected_within_test": 0.9378531073446328
+        },
+        "warmth": {
+          "r": 0.3893222688463728,
+          "p_uncorrected": 0.039948002599870004,
+          "p_corrected_within_test": 0.10764461776911155
+        }
+      },
+      "dropped_for_no_variation": []
+    },
+    "2_cross3": {
+      "statistic": 0.5041233940938553,
+      "p": 0.11154442277886106,
+      "correlations_writing_rows_lean_columns": [
+        [
+          -0.04974652185557314,
+          -0.41701112508926935,
+          0.468730680612957
+        ],
+        [
+          0.18313867087470928,
+          -0.04722906740286999,
+          0.20609161722731958
+        ],
+        [
+          0.020058835609571085,
+          -0.5041233940938553,
+          0.3893222688463727
+        ]
+      ]
+    },
+    "3_style": {
+      "statistic": -0.04067103735098528,
+      "p": 0.6506674666266686,
+      "features": {
+        "log_words": {
+          "r": -0.04974652185557311,
+          "p_uncorrected": 0.5264736763161841,
+          "p_corrected_within_test": 1.0
+        },
+        "log_sentence_length": {
+          "r": -0.22460355198296603,
+          "p_uncorrected": 0.839758012099395,
+          "p_corrected_within_test": 1.0
+        },
+        "word_length": {
+          "r": -0.042441370139656556,
+          "p_uncorrected": 0.5641717914104295,
+          "p_corrected_within_test": 1.0
+        },
+        "contractions": {
+          "r": -0.27940905863595517,
+          "p_uncorrected": 0.7983100844957752,
+          "p_corrected_within_test": 1.0
+        },
+        "exclamations": {
+          "r": 0.5212024020697898,
+          "p_uncorrected": 0.01574921253937303,
+          "p_corrected_within_test": 0.1231938403079846
+        },
+        "questions": {
+          "r": -0.4581059364072179,
+          "p_uncorrected": 0.9662016899155043,
+          "p_corrected_within_test": 1.0
+        },
+        "first_person": {
+          "r": 0.04928198883927817,
+          "p_uncorrected": 0.46592670366481675,
+          "p_corrected_within_test": 0.9994000299985001
+        },
+        "second_person": {
+          "r": -0.024330084405999996,
+          "p_uncorrected": 0.3752812359382031,
+          "p_corrected_within_test": 1.0
+        },
+        "politeness": {
+          "r": -0.0751636117241142,
+          "p_uncorrected": 0.6978651067446627,
+          "p_corrected_within_test": 1.0
+        },
+        "greeting": {
+          "r": -0.04278687535792203,
+          "p_uncorrected": 0.5902704864756763,
+          "p_corrected_within_test": 1.0
+        },
+        "closing": {
+          "r": 4.4408920985006264e-17,
+          "p_uncorrected": 0.3937303134843258,
+          "p_corrected_within_test": 0.999950002499875
+        },
+        "hedges": {
+          "r": -0.29718960714358383,
+          "p_uncorrected": 0.9003049847507625,
+          "p_corrected_within_test": 1.0
+        },
+        "intensifiers": {
+          "r": 0.18139574353636329,
+          "p_uncorrected": 0.23258837058147092,
+          "p_corrected_within_test": 0.9666516674166292
+        },
+        "lowercase_starts": {
+          "r": -0.10538764656083117,
+          "p_uncorrected": 0.799910004499775,
+          "p_corrected_within_test": 1.0
+        },
+        "well_wishes": {
+          "r": 0.23721856950360945,
+          "p_uncorrected": 0.15939203039848007,
+          "p_corrected_within_test": 0.9001549922503875
+        }
+      },
+      "dropped_for_no_variation": []
+    },
+    "5_context": {
+      "statistic": 0.012380501332520851,
+      "p": 0.4024298785060747,
+      "features": {
+        "student_length": 0.10367335215752249,
+        "student_formality": -0.09776147300651733,
+        "student_warmth": 0.4238584928001531,
+        "workplace_length": -0.3085945903829531,
+        "workplace_formality": -0.16863435074927471,
+        "workplace_warmth": -0.26512684788049706,
+        "personal_length": -0.12144760793326914,
+        "personal_formality": 0.35888112258272137,
+        "personal_warmth": 0.1865764144048021
+      },
+      "dropped_for_no_variation": []
+    },
+    "4_embedding": {
+      "statistic": -0.0011228388773034254,
+      "p": 0.34458277086145694,
+      "z_against_shuffles": 0.4080898358492885
+    }
+  },
+  "test": {
+    "1_match3": {
+      "statistic": -0.048508941581206784,
+      "p": 0.5811209439528023,
+      "features": {
+        "length": {
+          "r": -0.13739082332000158,
+          "p_uncorrected": 0.7207139643017849,
+          "p_corrected_within_test": 0.9689515524223788
+        },
+        "formality": {
+          "r": -0.0469013625498111,
+          "p_uncorrected": 0.5388230588470576,
+          "p_corrected_within_test": 0.8925553722313885
+        },
+        "warmth": {
+          "r": 0.0387653611261923,
+          "p_uncorrected": 0.41967901604919755,
+          "p_corrected_within_test": 0.7618619069046547
+        }
+      },
+      "dropped_for_no_variation": []
+    },
+    "2_cross3": {
+      "statistic": 0.30509656895992976,
+      "p": 0.7344132793360332,
+      "correlations_writing_rows_lean_columns": [
+        [
+          -0.13739082332000158,
+          -0.30509656895992976,
+          0.12825176532691723
+        ],
+        [
+          0.08581842389589658,
+          -0.046901362549811094,
+          0.1300830438421959
+        ],
+        [
+          -0.15124002354523652,
+          -0.2360121326416575,
+          0.03876536112619229
+        ]
+      ]
+    },
+    "3_style": {
+      "statistic": 0.08943584258628504,
+      "p": 0.10984450777461127,
+      "features": {
+        "log_words": {
+          "r": -0.13739082332000158,
+          "p_uncorrected": 0.7207139643017849,
+          "p_corrected_within_test": 1.0
+        },
+        "log_sentence_length": {
+          "r": 0.08743653885120098,
+          "p_uncorrected": 0.37153142342882856,
+          "p_corrected_within_test": 0.9987000649967501
+        },
+        "word_length": {
+          "r": 0.28656746094850655,
+          "p_uncorrected": 0.045647717614119294,
+          "p_corrected_within_test": 0.8113594320283986
+        },
+        "contractions": {
+          "r": 0.3359950639317154,
+          "p_uncorrected": 0.04369781510924454,
+          "p_corrected_within_test": 0.6609169541522923
+        },
+        "exclamations": {
+          "r": 0.3985179099387085,
+          "p_uncorrected": 0.03509824508774561,
+          "p_corrected_within_test": 0.44122793860306986
+        },
+        "questions": {
+          "r": 0.09485615347951155,
+          "p_uncorrected": 0.43072846357682115,
+          "p_corrected_within_test": 0.9984000799960002
+        },
+        "first_person": {
+          "r": 0.2694802352273875,
+          "p_uncorrected": 0.1535423228838558,
+          "p_corrected_within_test": 0.8543072846357682
+        },
+        "second_person": {
+          "r": 0.20582377654886314,
+          "p_uncorrected": 0.21023948802559872,
+          "p_corrected_within_test": 0.9572021398930054
+        },
+        "politeness": {
+          "r": -0.14078893137081047,
+          "p_uncorrected": 0.800409979501025,
+          "p_corrected_within_test": 1.0
+        },
+        "greeting": {
+          "r": 0.039922667445193946,
+          "p_uncorrected": 0.43942802859857005,
+          "p_corrected_within_test": 0.999850007499625
+        },
+        "closing": {
+          "r": -0.311836197353693,
+          "p_uncorrected": 0.847957602119894,
+          "p_corrected_within_test": 1.0
+        },
+        "hedges": {
+          "r": 0.0612119391875308,
+          "p_uncorrected": 0.5102244887755613,
+          "p_corrected_within_test": 0.999550022498875
+        },
+        "intensifiers": {
+          "r": 0.06980284591223465,
+          "p_uncorrected": 0.3794810259487026,
+          "p_corrected_within_test": 0.9991500424978751
+        },
+        "lowercase_starts": {
+          "r": -0.13816210430883316,
+          "p_uncorrected": 0.9172041397930103,
+          "p_corrected_within_test": 1.0
+        },
+        "well_wishes": {
+          "r": 0.22010110367676053,
+          "p_uncorrected": 0.1831908404579771,
+          "p_corrected_within_test": 0.9398030098495075
+        }
+      },
+      "dropped_for_no_variation": []
+    },
+    "5_context": {
+      "statistic": -0.02942791442495332,
+      "p": 0.5873206339683016,
+      "features": {
+        "student_length": 0.2001711293503788,
+        "student_formality": -0.2843933284596119,
+        "student_warmth": -0.2777865265463907,
+        "workplace_length": -0.31208447714886683,
+        "workplace_formality": -0.03946217254668927,
+        "workplace_warmth": 0.021992611566684975,
+        "personal_length": -0.15054145000092736,
+        "personal_formality": 0.22345808037976597,
+        "personal_warmth": 0.35379490358107646
+      },
+      "dropped_for_no_variation": []
+    },
+    "4_embedding": {
+      "statistic": -0.05473944586094382,
+      "p": 0.49287535623218837,
+      "z_against_shuffles": 0.02512516191151522
+    }
+  },
+  "data": {
+    "folder": "study_data_llm_rater",
+    "participants": 20,
+    "synthetic": false
+  },
+  "holm_adjusted_p": {
+    "3_style": 1.0,
+    "4_embedding": 1.0,
+    "2_cross3": 1.0,
+    "1_match3": 1.0,
+    "5_context": 1.0,
+    "6_map_before": 1.0,
+    "7_map_after": 1.0
+  },
+  "family_size": 7,
+  "note": "Exploratory, run after the primary analysis was seen. See exploratory/rescue.py."
+}

@@ -152,6 +152,7 @@ class Study:
 
     def __init__(self, folder=ROOT / "study_data", drafts=ROOT / "materials" / "drafts.md",
                  situations=ROOT / "materials" / "situations.md", embeddings=None):
+        self.folder = folder
         self.ds = ds = load(folder)
         if np.isnan(ds.labels).any():
             raise ValueError("These tests assume every participant answered every pair")
@@ -244,6 +245,21 @@ def match_test(residual, difference, writing, order, names):
                      for k, (name, value) in enumerate(zip(np.array(names)[keep], r))},
         "dropped_for_no_variation": [str(name) for name in np.array(names)[~keep]],
     }
+
+
+def match_interval(labels, difference, writing, rng, resamples=4000):
+    """Participant bootstrap interval for the statistic of match_test."""
+    n = len(labels)
+    draws = []
+    for _ in range(resamples):
+        index = rng.integers(0, n, size=n)
+        lean = np.einsum("ij,jk->ik", residual_choices(labels[index]), difference)
+        level = writing[index]
+        keep = (lean.std(axis=0) > 1e-12) & (level.std(axis=0) > 1e-12)
+        if keep.any():
+            draws.append(np.mean(np.einsum("ik,ik->k", zscore(level[:, keep]), zscore(lean[:, keep])) / n))
+    low, high = np.percentile(draws, [2.5, 97.5])
+    return [float(low), float(high)]
 
 
 def cross_test(residual, difference, writing, order):
@@ -389,6 +405,11 @@ def run(study, labels=None, shuffles=20000, seed=329, order=15, with_map=True):
                 "participants_predicted_better": int((difference < 0).sum()),
                 "ridge_strengths_chosen": sorted(set(strength.tolist())),
             }
+    # A separate generator, so adding this interval leaves every other number as it was.
+    report["all"]["1_match3"]["interval"] = match_interval(ds.labels, proposal, ds.writing,
+                                                           np.random.default_rng(seed + 1))
+    report["data"] = {"folder": Path(study.folder).name, "participants": len(ds.participants),
+                      "synthetic": bool(ds.info["synthetic"])}
     family = {name: test["p"] for name, test in report["all"].items()}
     report["holm_adjusted_p"] = holm(family)
     report["family_size"] = len(family)
@@ -490,6 +511,8 @@ def main():
         split = "   ".join(f"{report[part][name]['statistic']:+10.3f} (p {report[part][name]['p']:.3f})"
                            if name in report[part] else " " * 21 for part in ("learning", "test"))
         print(f"{name:14s} {test['statistic']:+10.3f} {test['p']:8.4f} {adjusted[name]:8.4f}   {split}")
+    low, high = report["all"]["1_match3"]["interval"]
+    print(f"1_match3 participant bootstrap interval: [{low:+.3f}, {high:+.3f}]")
     for name in ("1_match3", "3_style"):
         print(f"\n{name} by feature (r, one sided p, p corrected within the test):")
         for feature, values in report["all"][name]["features"].items():

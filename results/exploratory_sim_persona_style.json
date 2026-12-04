@@ -20,7 +20,11 @@
           "p_corrected_within_test": 4.999750012499375e-05
         }
       },
-      "dropped_for_no_variation": []
+      "dropped_for_no_variation": [],
+      "interval": [
+        0.8244587969135702,
+        0.8910347271610923
+      ]
     },
     "2_cross3": {
       "statistic": 0.9233681449306778,
@@ -129,16 +133,17 @@
       "statistic": 0.7718033587898502,
       "p": 4.999750012499375e-05,
       "features": {
-        "student_length": 0.8777888195486024,
-        "student_formality": 0.8062311432709138,
+        "student_length": 0.8777888195486022,
+        "student_formality": 0.8062311432709132,
         "student_warmth": 0.5332961955315918,
-        "workplace_length": 0.8720194015696785,
-        "workplace_formality": 0.8351427393011304,
-        "workplace_warmth": 0.78718278456563,
-        "personal_length": 0.7135160713460378,
+        "workplace_length": 0.8720194015696784,
+        "workplace_formality": 0.8351427393011306,
+        "workplace_warmth": 0.7871827845656302,
+        "personal_length": 0.713516071346038,
         "personal_formality": 0.8511584778973571,
-        "personal_warmth": 0.6698945960777113
-      }
+        "personal_warmth": 0.6698945960777111
+      },
+      "dropped_for_no_variation": []
     },
     "4_embedding": {
       "statistic": 10.775421535956415,
@@ -308,16 +313,17 @@
       "statistic": 0.6147821938521225,
       "p": 4.999750012499375e-05,
       "features": {
-        "student_length": 0.661376892650923,
-        "student_formality": 0.6368184796902981,
-        "student_warmth": 0.5437831491313325,
-        "workplace_length": 0.847876544874917,
-        "workplace_formality": 0.782612732845187,
-        "workplace_warmth": 0.5896902859499805,
-        "personal_length": -0.07143578171671146,
-        "personal_formality": 0.8584467088245331,
+        "student_length": 0.6613768926509229,
+        "student_formality": 0.6368184796902977,
+        "student_warmth": 0.5437831491313326,
+        "workplace_length": 0.8478765448749169,
+        "workplace_formality": 0.7826127328451875,
+        "workplace_warmth": 0.5896902859499803,
+        "personal_length": -0.07143578171671144,
+        "personal_formality": 0.858446708824533,
         "personal_warmth": 0.6838707324186428
-      }
+      },
+      "dropped_for_no_variation": []
     },
     "4_embedding": {
       "statistic": 3.99270882926519,
@@ -455,22 +461,28 @@
       "statistic": 0.7397769053430524,
       "p": 4.999750012499375e-05,
       "features": {
-        "student_length": 0.8233064786877621,
-        "student_formality": 0.8404330862082958,
-        "student_warmth": 0.5059751306787491,
+        "student_length": 0.8233064786877623,
+        "student_formality": 0.8404330862082952,
+        "student_warmth": 0.505975130678749,
         "workplace_length": 0.8290191966887597,
-        "workplace_formality": 0.7800733852416347,
+        "workplace_formality": 0.7800733852416348,
         "workplace_warmth": 0.8321555768924432,
-        "personal_length": 0.7210207679816731,
-        "personal_formality": 0.7509630470646909,
-        "personal_warmth": 0.5750454786434624
-      }
+        "personal_length": 0.7210207679816734,
+        "personal_formality": 0.750963047064691,
+        "personal_warmth": 0.5750454786434621
+      },
+      "dropped_for_no_variation": []
     },
     "4_embedding": {
       "statistic": 6.782712706691224,
       "p": 4.999750012499375e-05,
       "z_against_shuffles": 8.835812616825445
     }
+  },
+  "data": {
+    "folder": "persona_style",
+    "participants": 50,
+    "synthetic": true
   },
   "holm_adjusted_p": {
     "6_map_before": 3.4999825000875e-05,

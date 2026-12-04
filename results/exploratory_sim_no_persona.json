@@ -20,7 +20,11 @@
           "p_corrected_within_test": 0.9923503824808759
         }
       },
-      "dropped_for_no_variation": []
+      "dropped_for_no_variation": [],
+      "interval": [
+        -0.2617337528903952,
+        0.04525734240768589
+      ]
     },
     "2_cross3": {
       "statistic": 0.21565436899559348,
@@ -460,6 +464,11 @@
       "p": 0.9403029848507575,
       "z_against_shuffles": -1.5489317764455508
     }
+  },
+  "data": {
+    "folder": "no_persona",
+    "participants": 50,
+    "synthetic": true
   },
   "holm_adjusted_p": {
     "3_style": 1.0,
